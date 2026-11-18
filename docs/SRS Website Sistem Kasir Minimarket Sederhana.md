@@ -2,7 +2,7 @@
 
 ## Website Sistem Kasir Minimarket Sederhana
 
-Versi 1.7 | 18 November 2026 | Status: Draft untuk review
+Versi 1.8 | 18 November 2026 | Status: Draft untuk review
 
 | Informasi | Keterangan |
 | --- | --- |
@@ -27,6 +27,7 @@ Versi 1.7 | 18 November 2026 | Status: Draft untuk review
 | 1.5 | 17 November 2026 | Penyelesaian Tahap 2 (diskon item, profil, pagination, timer idle), audit kesesuaian 16 November, dan status teknologi versi-lanjutan terhadap Bab 2.7 (Bab 8.7) |
 | 1.6 | 17 November 2026 | Penegasan bahwa Bab 2 sampai Bab 6 adalah rencana: penyimpanan Supabase pada 1.2, 2.1, 2.4, dan 6.3 dinyatakan sebagai rancangan dan dirujuk ke Bab 8; ekspor PDF untuk evaluasi |
 | 1.7 | 18 November 2026 | Lapisan basis data Supabase untuk versi-lanjutan dibuat dan diuji: `supabase/schema.sql`, `policies.sql`, `functions.sql`, `seed.sql`, 71 pemeriksaan lokal, adaptor `api-supabase.js` dengan saklar `VITE_DATA_BACKEND`. Status backend di Bab 8.7 naik dari Belum menjadi Sebagian |
+| 1.8 | 18 November 2026 | Tautan berkas Figma dan URL deploy dicantumkan; dua baris Bab 8.7 (Desain, Versi dan hosting) menjadi Terpenuhi. Edge Function `admin-create-user` dan `admin-reset-password` ditambahkan ke repositori |
 
 ## 1. PENDAHULUAN
 
@@ -664,10 +665,10 @@ Bab 2.7 menetapkan rencana teknologi. Tabel berikut mencatat statusnya pada `ver
 | Data server | supabase-js + TanStack Query | Terpenuhi dengan penyesuaian | TanStack Query 5 dipakai di seluruh halaman. `supabase-js` 2 dipakai bila `VITE_DATA_BACKEND=supabase`; jalur bawaan (`local`) tetap dilayani `src/lib/api.js` dari `localStorage` agar demo tidak butuh server |
 | Form dan validasi | React Hook Form + Zod | Terpenuhi | Delapan formulir (login, produk, stok, pengguna, pengaturan, diskon, profil) |
 | Grafik | Recharts (alternatif Chart.js) | Terpenuhi | Recharts 3 pada Dashboard dan Laporan, dimuat sebagai chunk terpisah |
-| Database dan backend | Supabase (PostgreSQL, Auth, RLS, RPC) | Sebagian | Skema, RLS, RPC (`checkout`, `void_transaction`, `adjust_stock`), seed, dan adaptor sudah ada di `supabase/` serta `src/lib/api-supabase.js`, teruji 71 pemeriksaan pada Postgres lokal. Proyek Supabase belum dibuat dan belum di-deploy, sehingga jalur bawaan aplikasi masih `localStorage`; tambah pengguna dan reset password menunggu Edge Function |
+| Database dan backend | Supabase (PostgreSQL, Auth, RLS, RPC) | Sebagian | Skema, RLS, RPC (`checkout`, `void_transaction`, `adjust_stock`), seed, dan adaptor sudah ada di `supabase/` serta `src/lib/api-supabase.js`, teruji 71 pemeriksaan pada Postgres lokal. Edge Function `admin-create-user` dan `admin-reset-password` juga sudah ada. Proyek Supabase belum dibuat dan belum di-deploy, sehingga jalur bawaan aplikasi masih `localStorage` |
 | Ekspor | Blob CSV, jsPDF, `window.print` | Terpenuhi | CSV lewat Blob, PDF laporan lewat jsPDF 4 (ringkasan + produk), struk lewat `window.print` |
-| Desain | Figma (akun Free) | Sebagian | Hasil desain ada di `docs/mockup/`; tautan berkas Figma belum dicantumkan di repositori |
-| Versi dan hosting | Git, Vercel/Netlify/Cloudflare Pages | Sebagian | Git dan GitHub aktif; `dist/` siap unggah, URL deploy belum tersedia |
+| Desain | Figma (akun Free) | Terpenuhi | Berkas Figma: <https://www.figma.com/design/a5UcThzgsCSLuMSkZ0hxHA/Sistem-Kasir-Minimarket-POS?node-id=51-1828&t=rGvct3xhOmWcE3gQ-1> — 11 layar (Login, Dashboard, Kasir, Dialog Pembayaran, Struk, Produk, Stok, Riwayat, Laporan, Pengguna, Pengaturan), frame desktop 1440 px dan tablet 1024 px, style warna/tipografi. Tautan yang sama ada di `README.md` dan `docs/design.md` §6; ekspor gambar per layar di `docs/mockup/` |
+| Versi dan hosting | Git, Vercel/Netlify/Cloudflare Pages | Terpenuhi | Git dan GitHub aktif. `versi-lanjutan/dist/` terpasang dan dapat diakses di <https://minimarket.axtra.tech/#/login> (VPS pribadi, hosting sementara). HashRouter + `base: './'` sehingga tidak memerlukan aturan rewrite |
 | Editor | VS Code | Tidak dinilai | Tidak dapat diverifikasi dari repositori |
 
 Konsekuensi yang perlu dicatat pembaca: pada jalur bawaan (`localStorage`) otorisasi dan integritas transaksi ditegakkan di peramban (8.3) dan data tidak tersinkron antar perangkat. Lapisan server yang menutup keduanya sudah dibuat dan diuji (Bab 8.7, baris Database dan backend; `supabase/README.md`), tetapi baru aktif setelah proyek Supabase dibuat dan `VITE_DATA_BACKEND=supabase` dinyalakan. Selebihnya, stack versi ini mengikuti Bab 2.7; butir yang sebelumnya menyimpang (Recharts, jsPDF, dan supabase-js) sudah diselaraskan.

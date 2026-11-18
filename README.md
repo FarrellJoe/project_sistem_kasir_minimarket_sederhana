@@ -72,8 +72,8 @@ Kredensial ini hanya untuk demo dan tidak ditampilkan pada halaman login. Ganti 
 
 ## Dokumen
 
-- `docs/SRS Website Sistem Kasir Minimarket Sederhana.md` — SRS v1.7. Bab 2–6 adalah rencana/acuan kebutuhan; Bab 8 memuat catatan implementasi: perbedaan rencana vs kode, pemetaan nama field Indonesia ↔ Inggris, batasan keamanan, keterangan dua varian, dan status teknologi terhadap Bab 2.7.
-- `docs/SRS Website Sistem Kasir Minimarket Sederhana v1.7.pdf` — hasil ekspor SRS 1.7 (29 halaman: cover, daftar isi, Bab 1–8) untuk pengumpulan dan evaluasi.
+- `docs/SRS Website Sistem Kasir Minimarket Sederhana.md` — SRS v1.8. Bab 2–6 adalah rencana/acuan kebutuhan; Bab 8 memuat catatan implementasi: perbedaan rencana vs kode, pemetaan nama field Indonesia ↔ Inggris, batasan keamanan, keterangan dua varian, dan status teknologi terhadap Bab 2.7.
+- `docs/SRS Website Sistem Kasir Minimarket Sederhana v1.8.pdf` — hasil ekspor SRS 1.8 (29 halaman: cover, daftar isi, Bab 1–8) untuk pengumpulan dan evaluasi.
 - `docs/AUDIT.md` — audit kode: kekuatan, temuan yang diperbaiki, temuan terbuka, matriks pengujian, dan matriks bukti uji regresi 18 November 2026 (§5).
 - `tools/uji/` — perkakas uji regresi (driver CDP + generator langkah uji) untuk mereproduksi matriks bukti di `docs/AUDIT.md` §5.
 - `docs/CONFORMANCE.md` — matriks kesesuaian FR-01…FR-19 dan NFR-01…NFR-10 per varian, plus daftar butir tampilan yang belum konsisten dan rencana penutupannya.
@@ -90,5 +90,11 @@ Data disimpan di `localStorage` peramban: tidak tersinkron antar perangkat dan h
 
 ## Deployment
 
+- **Live (versi-lanjutan):** <https://minimarket.axtra.tech/#/login> — dihosting sementara di VPS pribadi (bantuan rekan), dibangun dari `versi-lanjutan/dist/`.
 - `versi-murni/` — unggah folder apa adanya ke Netlify/Vercel/GitHub Pages sebagai situs statis.
 - `versi-lanjutan/` — `npm run build`, lalu unggah `dist/`. Routing memakai `HashRouter` sehingga tidak memerlukan aturan rewrite.
+- **Desain (Figma):** <https://www.figma.com/design/a5UcThzgsCSLuMSkZ0hxHA/Sistem-Kasir-Minimarket-POS?node-id=51-1828&t=rGvct3xhOmWcE3gQ-1>
+
+## Akun demo di situs live
+
+`admin` / `admin123` (ADM-0101) · `kasir` / `kasir123` (KSR-0881). Data tersimpan di `localStorage` peramban masing-masing pengunjung, jadi setiap orang mulai dari data seed.

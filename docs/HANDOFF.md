@@ -26,6 +26,7 @@ Dokumen ini untuk melanjutkan pekerjaan di sesi berikutnya tanpa membaca ulang s
 | Backend Supabase untuk versi-lanjutan: skema, RLS, RPC, seed, adaptor + saklar `VITE_DATA_BACKEND` | Selesai & teruji lokal (71 pemeriksaan); proyek Supabase belum dibuat |
 | Edge Function `admin-create-user` dan `admin-reset-password` (service_role di sisi server) | Ditulis + tersambung ke halaman Pengguna; belum di-deploy (butuh proyek) |
 | SRS 1.7: Bab 6.3 & 8.7 diperbarui, PDF 29 halaman diekspor ulang | Selesai, terverifikasi |
+| Tautan Figma + URL deploy dicantumkan (SRS 1.8, PDF 29 halaman) | Selesai: <https://minimarket.axtra.tech/#/login> |
 
 ## 2. Yang selesai di Tahap 2
 
@@ -98,7 +99,7 @@ Uji browser otomatis memakai CDP dengan skrip di `tools/uji/` (`cdp.mjs` driver 
 1. ~~Isi matriks bukti 19 FR × 2 varian di `docs/AUDIT.md`.~~ Selesai 18 Nov: 22 skenario, matriks di `docs/AUDIT.md` §5.
 2. ~~Keputusan produk: lanjut ke Supabase.~~ Dilanjutkan 18 Nov: `supabase/` (schema, policies, functions, seed) + `src/lib/api-supabase.js` sudah ada dan teruji 71 pemeriksaan lokal. Yang belum: membuat proyek Supabase, menjalankan keempat skrip, mengisi `.env.local`, lalu `VITE_DATA_BACKEND=supabase` dan uji ulang 24 skenario lewat jalur jaringan.
 3. ~~Buat dua Edge Function yang memegang service_role~~ Ditulis 18 Nov: `supabase/functions/admin-create-user` dan `admin-reset-password` sudah tersambung ke `api-supabase.js`; tinggal `supabase functions deploy` setelah proyek ada.
-4. Lengkapi dua hal administratif: tautan berkas Figma (masukkan ke README + `docs/design.md`) dan URL deploy statis (`dist/` sudah siap diunggah; HashRouter + `base: './'` tidak butuh aturan rewrite).
+4. ~~Lengkapi dua hal administratif: tautan Figma dan URL deploy~~ Selesai 18 Nov: Figma di README + `docs/design.md` §6, situs live <https://minimarket.axtra.tech/#/login> (VPS rekan, hosting sementara). Catatan: build yang terpasang di VPS masih `index-BsEZSRBW.js` (build 17 Nov); unggah ulang `dist/` setelah perubahan berikutnya.
 5. Opsional: foto produk di versi-lanjutan (paritas dengan versi-murni), foto profil di topbar, dialog konfirmasi sebelum F9 membatalkan transaksi.
-6. ~~Regenerasi PDF SRS~~ Selesai 18 Nov: `docs/SRS Website Sistem Kasir Minimarket Sederhana v1.7.pdf` (29 halaman, 1,9 MB).
+6. ~~Regenerasi PDF SRS~~ Selesai 18 Nov: `docs/SRS Website Sistem Kasir Minimarket Sederhana v1.8.pdf` (29 halaman, 1,9 MB). Berkas v1.6 dan v1.7 dibiarkan sebagai riwayat.
 7. Setelah proyek Supabase ada: deploy kedua Edge Function, isi `.env.local`, lalu jalankan ulang `tools/uji/lanjutan-*.json` ke jalur Supabase untuk menggantikan bukti uji lokal.
