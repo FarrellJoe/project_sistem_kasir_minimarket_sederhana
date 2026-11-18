@@ -6,7 +6,8 @@ Proyek mata kuliah Web Based Programming (Sistem Informasi, SATU University). Re
 | --- | --- |
 | `versi-murni/` | HTML, CSS, dan JavaScript murni tanpa build tool. Data di `localStorage`. |
 | `versi-lanjutan/` | React 18 + Vite + Tailwind CSS (komponen bergaya shadcn/ui), React Router, Zustand, TanStack Query, React Hook Form + Zod, Lucide Icons. |
-| `docs/` | SRS (versi 1.6, termasuk ekspor PDF), design system, laporan audit, dan mockup Figma. |
+| `docs/` | SRS (versi 1.7, termasuk ekspor PDF), design system, laporan audit, dan mockup Figma. |
+| `supabase/` | Lapisan basis data untuk versi-lanjutan: skema, RLS, RPC, seed, dan uji lokal (lihat `supabase/README.md`). |
 
 ## Menjalankan
 
@@ -28,6 +29,22 @@ npm install
 npm run dev       # http://localhost:5173
 npm run build     # hasil statis di dist/
 ```
+
+### versi-lanjutan dengan backend Supabase (opsional)
+
+Jalur bawaan tetap `localStorage` (`VITE_DATA_BACKEND=local`) agar demo tidak butuh server. Untuk memakai PostgreSQL + Auth + RLS:
+
+```bash
+# 1. jalankan supabase/schema.sql → functions.sql → policies.sql → seed.sql
+#    di Supabase Dashboard → SQL Editor (urutan tidak boleh dibalik)
+# 2. salin kredensial lalu nyalakan backend
+cd versi-lanjutan
+cp .env.example .env.local     # isi VITE_SUPABASE_URL dan VITE_SUPABASE_ANON_KEY
+# ubah VITE_DATA_BACKEND=supabase di .env.local
+npm run dev
+```
+
+Akun contoh jalur Supabase: `admin@brahamart.test`/`admin123` dan `kasir@brahamart.test`/`kasir123` (form login juga menerima username `admin`/`kasir`). Rincian, aturan RLS, dan cara menguji tanpa kredensial: `supabase/README.md`.
 
 ## Akun contoh
 

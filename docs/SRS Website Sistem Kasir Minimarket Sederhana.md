@@ -2,7 +2,7 @@
 
 ## Website Sistem Kasir Minimarket Sederhana
 
-Versi 1.6 | 17 November 2026 | Status: Draft untuk review
+Versi 1.7 | 18 November 2026 | Status: Draft untuk review
 
 | Informasi | Keterangan |
 | --- | --- |
@@ -26,6 +26,7 @@ Versi 1.6 | 17 November 2026 | Status: Draft untuk review
 | 1.4 | 15 November 2026 | Penyesuaian skala tipografi ke minimum 14 px dan penambahan keterangan dua varian repositori (Bab 8.6) |
 | 1.5 | 17 November 2026 | Penyelesaian Tahap 2 (diskon item, profil, pagination, timer idle), audit kesesuaian 16 November, dan status teknologi versi-lanjutan terhadap Bab 2.7 (Bab 8.7) |
 | 1.6 | 17 November 2026 | Penegasan bahwa Bab 2 sampai Bab 6 adalah rencana: penyimpanan Supabase pada 1.2, 2.1, 2.4, dan 6.3 dinyatakan sebagai rancangan dan dirujuk ke Bab 8; ekspor PDF untuk evaluasi |
+| 1.7 | 18 November 2026 | Lapisan basis data Supabase untuk versi-lanjutan dibuat dan diuji: `supabase/schema.sql`, `policies.sql`, `functions.sql`, `seed.sql`, 71 pemeriksaan lokal, adaptor `api-supabase.js` dengan saklar `VITE_DATA_BACKEND`. Status backend di Bab 8.7 naik dari Belum menjadi Sebagian |
 
 ## 1. PENDAHULUAN
 
@@ -353,7 +354,7 @@ Tabel settings (key-value) berdiri sendiri sehingga tidak digambarkan pada diagr
 
 Rancangan penyimpanan data memakai Supabase (PostgreSQL). Semua halaman mengakses data melalui satu lapisan layanan (folder `services`), tidak langsung dari komponen antarmuka, sehingga pemindahan backend cukup mengganti isi lapisan itu.
 
-Tabel berikut adalah **rancangan skema, bukan keadaan yang sudah berjalan**. Pada versi 1, data masih disimpan di `localStorage` peramban dengan kunci berawalan `kasir_`; tabel dan fungsi di bawah belum dibuat. Pemetaan antara rancangan dan kode yang ada dicatat pada Bab 8.1 dan 8.2, batasannya pada Bab 8.3, dan status teknologinya pada Bab 8.7.
+Tabel berikut adalah **rancangan skema** yang sejak 18 November 2026 sudah diwujudkan sebagai skrip SQL di `supabase/` (dibahas di akhir subbab ini). Pada jalur bawaan versi 1.7, data aplikasi masih disimpan di `localStorage` peramban dengan kunci berawalan `kasir_`; jalur Supabase baru aktif bila `VITE_DATA_BACKEND=supabase`. Pemetaan antara rancangan dan kode yang ada dicatat pada Bab 8.1 dan 8.2, batasannya pada Bab 8.3, dan status teknologinya pada Bab 8.7.
 
 | Entitas | Tabel (rancangan) | Catatan |
 | --- | --- | --- |
@@ -366,7 +367,7 @@ Tabel berikut adalah **rancangan skema, bukan keadaan yang sudah berjalan**. Pad
 | settings | settings | Pasangan key-value |
 | Fungsi database | checkout, void\_transaction, adjust\_stock | Atomik: transaksi, detail, stok, dan riwayat stok dalam satu proses |
 
-Pada rancangan, Row Level Security membatasi akses per peran: Kasir hanya dapat membaca produk dan transaksinya sendiri, Admin dapat mengakses semuanya. Skema SQL, kebijakan keamanan, fungsi database, dan data awal (seed: 1 akun Admin, 1 akun Kasir, 5 kategori, 30 produk contoh) direncanakan sebagai skrip SQL di repositori (struktur folder pada Bab 7.8); berkas tersebut belum ada pada versi 1, dan pembatasan peran baru ditegakkan di antarmuka (Bab 8.3).
+Pada rancangan, Row Level Security membatasi akses per peran: Kasir hanya dapat membaca produk dan transaksinya sendiri, Admin dapat mengakses semuanya. Skema SQL, kebijakan keamanan, fungsi database, dan data awal (seed: 1 akun Admin, 1 akun Kasir, 6 kategori, 30 produk contoh) kini tersedia sebagai skrip di `supabase/` (struktur folder pada Bab 7.8): `schema.sql`, `policies.sql`, `functions.sql`, dan `seed.sql`. Skrip tersebut sudah diuji pada Postgres lokal (71 pemeriksaan di `supabase/tests/db-test.mjs`) tetapi belum dipasang pada proyek Supabase, sehingga aplikasi versi 1.7 masih memakai `localStorage` kecuali `VITE_DATA_BACKEND=supabase` dinyalakan.
 
 ## 7. LAMPIRAN
 
@@ -660,13 +661,13 @@ Bab 2.7 menetapkan rencana teknologi. Tabel berikut mencatat statusnya pada `ver
 | Styling | Tailwind CSS + shadcn/ui | Terpenuhi dengan penyesuaian | Tailwind 3.4; komponen ditulis sendiri mengikuti konvensi shadcn/ui (`class-variance-authority`, `clsx`, `tailwind-merge`) tanpa CLI/paket shadcn |
 | Routing | React Router | Terpenuhi | `react-router-dom` 6 dengan HashRouter, 9 rute, dan penjaga peran |
 | State keranjang | Zustand | Terpenuhi | Sesi, keranjang, dan diskon item |
-| Data server | supabase-js + TanStack Query | Sebagian | TanStack Query 5 dipakai di seluruh halaman; `supabase-js` tidak dipakai karena belum ada backend, data dilayani `src/lib/api.js` dari `localStorage` |
+| Data server | supabase-js + TanStack Query | Terpenuhi dengan penyesuaian | TanStack Query 5 dipakai di seluruh halaman. `supabase-js` 2 dipakai bila `VITE_DATA_BACKEND=supabase`; jalur bawaan (`local`) tetap dilayani `src/lib/api.js` dari `localStorage` agar demo tidak butuh server |
 | Form dan validasi | React Hook Form + Zod | Terpenuhi | Delapan formulir (login, produk, stok, pengguna, pengaturan, diskon, profil) |
 | Grafik | Recharts (alternatif Chart.js) | Terpenuhi | Recharts 3 pada Dashboard dan Laporan, dimuat sebagai chunk terpisah |
-| Database dan backend | Supabase (PostgreSQL, Auth, RLS, RPC) | Belum | Penyimpangan terbesar; batasan NFR-03/NFR-04 pada 8.3 berlaku. Titik ganti backend tetap `src/lib/api.js` |
+| Database dan backend | Supabase (PostgreSQL, Auth, RLS, RPC) | Sebagian | Skema, RLS, RPC (`checkout`, `void_transaction`, `adjust_stock`), seed, dan adaptor sudah ada di `supabase/` serta `src/lib/api-supabase.js`, teruji 71 pemeriksaan pada Postgres lokal. Proyek Supabase belum dibuat dan belum di-deploy, sehingga jalur bawaan aplikasi masih `localStorage`; tambah pengguna dan reset password menunggu Edge Function |
 | Ekspor | Blob CSV, jsPDF, `window.print` | Terpenuhi | CSV lewat Blob, PDF laporan lewat jsPDF 4 (ringkasan + produk), struk lewat `window.print` |
 | Desain | Figma (akun Free) | Sebagian | Hasil desain ada di `docs/mockup/`; tautan berkas Figma belum dicantumkan di repositori |
 | Versi dan hosting | Git, Vercel/Netlify/Cloudflare Pages | Sebagian | Git dan GitHub aktif; `dist/` siap unggah, URL deploy belum tersedia |
 | Editor | VS Code | Tidak dinilai | Tidak dapat diverifikasi dari repositori |
 
-Konsekuensi yang perlu dicatat pembaca: selama Supabase belum dipakai, otorisasi dan integritas transaksi hanya ditegakkan di sisi peramban (8.3) dan data tidak tersinkron antar perangkat. Selebihnya, stack versi ini mengikuti Bab 2.7; dua butir yang sebelumnya menyimpang (Recharts dan jsPDF) sudah diselaraskan pada 17 November 2026.
+Konsekuensi yang perlu dicatat pembaca: pada jalur bawaan (`localStorage`) otorisasi dan integritas transaksi ditegakkan di peramban (8.3) dan data tidak tersinkron antar perangkat. Lapisan server yang menutup keduanya sudah dibuat dan diuji (Bab 8.7, baris Database dan backend; `supabase/README.md`), tetapi baru aktif setelah proyek Supabase dibuat dan `VITE_DATA_BACKEND=supabase` dinyalakan. Selebihnya, stack versi ini mengikuti Bab 2.7; butir yang sebelumnya menyimpang (Recharts, jsPDF, dan supabase-js) sudah diselaraskan.

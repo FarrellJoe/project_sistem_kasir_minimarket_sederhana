@@ -22,6 +22,8 @@ Dokumen ini untuk melanjutkan pekerjaan di sesi berikutnya tanpa membaca ulang s
 | Tech stack Bab 2.7: Recharts 3 (grafik) + jsPDF 4 (PDF laporan), halaman berat di-lazy | Selesai, teruji |
 | SRS naik ke 1.5 (Bab 8.7 status teknologi) + README/CONFORMANCE diperbarui | Selesai |
 | SRS 1.6: Bab 2–6 dinyatakan sebagai rencana (1.2, 1.4, 2.1, 2.4, 6.3) dengan rujukan ke Bab 8, ekspor PDF 29 halaman | Selesai, terverifikasi |
+| Uji regresi 22 skenario × 2 varian (Tahap 3), matriks di `docs/AUDIT.md` §5 | Selesai 18 Nov, 0 error JS |
+| Backend Supabase untuk versi-lanjutan: skema, RLS, RPC, seed, adaptor + saklar `VITE_DATA_BACKEND` | Selesai & teruji lokal (71 pemeriksaan); proyek Supabase belum dibuat |
 
 ## 2. Yang selesai di Tahap 2
 
@@ -91,7 +93,9 @@ Uji browser otomatis memakai CDP dengan skrip di `tools/uji/` (`cdp.mjs` driver 
 
 ## 8. Langkah pertama sesi berikutnya
 
-1. Isi matriks bukti 19 FR × 2 varian di `docs/AUDIT.md` (Tahap 3 sisa). Bahan baku sudah ada di `docs/CONFORMANCE.md` bagian 1–6.
-2. Keputusan produk: lanjut ke Supabase atau tetap localStorage. Bila lanjut, skema SQL + RLS + RPC `checkout`/`void_transaction`/`adjust_stock` dibuat terpisah, lalu isi `src/lib/api.js` diganti tanpa menyentuh komponen. Rujukan: SRS Bab 6 dan 8.7.
-3. Lengkapi dua hal administratif: tautan berkas Figma (masukkan ke README + `docs/design.md`) dan URL deploy statis (`dist/` sudah siap diunggah; HashRouter + `base: './'` tidak butuh aturan rewrite).
-4. Opsional: foto produk di versi-lanjutan (paritas dengan versi-murni), foto profil di topbar, dialog konfirmasi sebelum F9 membatalkan transaksi.
+1. ~~Isi matriks bukti 19 FR × 2 varian di `docs/AUDIT.md`.~~ Selesai 18 Nov: 22 skenario, matriks di `docs/AUDIT.md` §5.
+2. ~~Keputusan produk: lanjut ke Supabase.~~ Dilanjutkan 18 Nov: `supabase/` (schema, policies, functions, seed) + `src/lib/api-supabase.js` sudah ada dan teruji 71 pemeriksaan lokal. Yang belum: membuat proyek Supabase, menjalankan keempat skrip, mengisi `.env.local`, lalu `VITE_DATA_BACKEND=supabase` dan uji ulang 24 skenario lewat jalur jaringan.
+3. Buat dua Edge Function yang memegang service_role: `admin-create-user` dan `admin-reset-password` (FR-09 jalur Supabase). Sebelum ada, halaman Pengguna menampilkan pesan yang menjelaskan hal ini.
+4. Lengkapi dua hal administratif: tautan berkas Figma (masukkan ke README + `docs/design.md`) dan URL deploy statis (`dist/` sudah siap diunggah; HashRouter + `base: './'` tidak butuh aturan rewrite).
+5. Opsional: foto produk di versi-lanjutan (paritas dengan versi-murni), foto profil di topbar, dialog konfirmasi sebelum F9 membatalkan transaksi.
+6. Regenerasi PDF SRS: markdown sudah 1.7, berkas `docs/SRS ... v1.6.pdf` masih versi sebelumnya.

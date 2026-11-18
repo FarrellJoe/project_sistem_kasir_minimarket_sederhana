@@ -11,3 +11,8 @@ dist/
 
 # Berkas sementara pengujian
 *.log
+
+# Kunci lokal (jangan pernah di-commit)
+.env
+.env.local
+.env.*.local
