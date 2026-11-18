@@ -57,7 +57,8 @@ Kredensial ini hanya untuk demo dan tidak ditampilkan pada halaman login. Ganti 
 
 - `docs/SRS Website Sistem Kasir Minimarket Sederhana.md` — SRS v1.6. Bab 2–6 adalah rencana/acuan kebutuhan; Bab 8 memuat catatan implementasi: perbedaan rencana vs kode, pemetaan nama field Indonesia ↔ Inggris, batasan keamanan, keterangan dua varian, dan status teknologi terhadap Bab 2.7.
 - `docs/SRS Website Sistem Kasir Minimarket Sederhana v1.6.pdf` — hasil ekspor SRS 1.6 (29 halaman: cover, daftar isi, Bab 1–8) untuk pengumpulan dan evaluasi.
-- `docs/AUDIT.md` — audit kode: kekuatan, temuan yang diperbaiki, temuan terbuka, dan matriks pengujian.
+- `docs/AUDIT.md` — audit kode: kekuatan, temuan yang diperbaiki, temuan terbuka, matriks pengujian, dan matriks bukti uji regresi 18 November 2026 (§5).
+- `tools/uji/` — perkakas uji regresi (driver CDP + generator langkah uji) untuk mereproduksi matriks bukti di `docs/AUDIT.md` §5.
 - `docs/CONFORMANCE.md` — matriks kesesuaian FR-01…FR-19 dan NFR-01…NFR-10 per varian, plus daftar butir tampilan yang belum konsisten dan rencana penutupannya.
 - `docs/design.md` — design system (warna, tipografi, komponen).
 - `docs/mockup/` — gambar mockup per layar.

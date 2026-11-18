@@ -1,6 +1,6 @@
 # Catatan Lanjutan (Handoff)
 
-Terakhir diperbarui: 17 November 2026, siang
+Terakhir diperbarui: 18 November 2026, siang
 Repo: https://github.com/FarrellJoe/project_sistem_kasir_minimarket_sederhana (branch `main`)
 Lokal: `D:\brahamart-kasir\brahamart-kasir`
 
@@ -16,7 +16,7 @@ Dokumen ini untuk melanjutkan pekerjaan di sesi berikutnya tanpa membaca ulang s
 | Tipografi dinaikkan ke ≥14 px di kedua varian | Selesai, terukur 0 elemen di bawah ambang |
 | Tahap 1 konsistensi tampilan (React) | Selesai, teruji |
 | Tahap 2 celah fungsional: FR-14, FR-19, NFR-02, NFR-03 | **Selesai, teruji di browser** |
-| Tahap 3 (uji regresi formal 19 FR; SRS sudah di 1.6) | Belum, tinggal uji |
+| Tahap 3 (uji regresi formal 19 FR; SRS sudah di 1.6) | **Selesai 18 Nov**: 22 skenario lulus di kedua varian, matriks bukti di `docs/AUDIT.md` §5 |
 | Audit ulang SRS 16 Nov: 5 selisih diperbaiki (filter kategori, laba, grafik tren, peringatan harga, guard nonaktifkan diri) | Selesai, teruji |
 | Mark logo Brahamart diperbesar (88 px di tile 36 px, 128 px di tile 48 px) | Selesai |
 | Tech stack Bab 2.7: Recharts 3 (grafik) + jsPDF 4 (PDF laporan), halaman berat di-lazy | Selesai, teruji |
@@ -44,11 +44,12 @@ Error JS selama uji akhir: 0. Ukuran font minimum terukur di `/profil` dan `/kas
 
 Bukti uji: header menampilkan `Shift Malam · Kasir ID: ADM-0101 ... Struk hari ini: 2`, klik produk cepat → keranjang 1 baris total Rp 500, struk `size=80`, barcode 34 px, tombol 58 mm mengubah `data-size`, nol error JS.
 
-## 4. Yang belum (Tahap 3)
+## 4. Yang belum
 
-1. Uji regresi formal 19 FR di **kedua** varian, isi matriks bukti di `docs/AUDIT.md`.
+1. ~~Uji regresi formal 19 FR di kedua varian, isi matriks bukti di `docs/AUDIT.md`.~~ Selesai 18 Nov: 22 skenario, versi-murni 25/25 asersi, versi-lanjutan 24/24 asersi, 0 error JS. Matriks di `docs/AUDIT.md` §5.
 2. ~~SRS naik ke 1.5: catat Tahap 2 di Bab 8~~ Selesai 17 Nov (naik ke 1.6 sekalian: redaksi rencana vs realisasi pada 1.2/1.4/2.1/2.4/6.3, PDF 29 halaman di `docs/SRS Website Sistem Kasir Minimarket Sederhana v1.6.pdf`).
-3. Opsional: foto profil di topbar; samakan ukuran pagination versi-murni (7–8) dengan versi-lanjutan (10).
+3. Administratif: tautan berkas Figma (masukkan ke README + `docs/design.md`) dan URL deploy statis.
+4. Opsional: foto profil di topbar; samakan ukuran pagination versi-murni (7–8) dengan versi-lanjutan (10); samakan umpan balik qty melebihi stok (toast di murni vs klem tanpa pesan di React).
 
 ## 5. Cara menjalankan dan menguji
 
@@ -66,7 +67,7 @@ cd dist && python -m http.server 8125             # http://localhost:8125/
 
 Akun: `admin` / `admin123` (ADM-0101), `kasir` / `kasir123` (KSR-0881). Login otomatis membuat data seed.
 
-Uji browser otomatis dipakai lewat CDP dengan skrip di `%LOCALAPPDATA%\hermes\cache\scratch\cdp.mjs` (driver bebas dependensi: `goto`, `reload`, `wait`, `eval`, `shot`, `inject`). Chrome dijalankan headless dengan `--remote-debugging-port=9333`.
+Uji browser otomatis memakai CDP dengan skrip di `tools/uji/` (`cdp.mjs` driver bebas dependensi: `goto`, `reload`, `wait`, `eval`, `shot`, `inject`; `gen-murni.py` dan `gen-lanjutan.py` menyusun langkah ujinya). Cara pakai ada di `tools/uji/README.md`. Chrome dijalankan headless dengan `--remote-debugging-port=9333`.
 
 ## 6. Kontrak yang harus dijaga
 

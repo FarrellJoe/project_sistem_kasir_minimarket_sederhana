@@ -1,6 +1,6 @@
 # Kesesuaian Kode terhadap SRS
 
-Diperbarui: 17 November 2026
+Diperbarui: 18 November 2026
 Acuan: `docs/SRS Website Sistem Kasir Minimarket Sederhana.md` versi 1.6
 Varian yang dinilai: `versi-murni/` (HTML/CSS/JS) dan `versi-lanjutan/` (React 18 + Vite)
 
@@ -67,6 +67,8 @@ Fitur yang SRS sebut **ditunda** (bukan celah): tahan transaksi, log aktivitas, 
 | Timer sesi 30 menit | Interval 30 menit di `auth.js` | Efek di `App.jsx` + `touchSession()` | Sesuai |
 | Filter riwayat: kasir + metode | Ada | **Baru ditambahkan** | Sesuai |
 | Dialog bawaan | `<dialog>` native | Dialog kustom (portal) | Setara secara perilaku |
+| Qty melebihi stok | Toast "Stok produk tidak mencukupi." | Qty dikunci di batas stok tanpa pesan (`setQuantity` → `Math.min`) | Setara hasil, beda umpan balik |
+| Proteksi akun sendiri (FR-09) | Tombol aktif → dialog "Akun Admin Dilindungi" | Tombol `disabled` + `title` penjelasan | Setara hasil, beda bentuk |
 
 ## 4. Rencana dan status
 
@@ -84,9 +86,9 @@ Fitur yang SRS sebut **ditunda** (bukan celah): tahan transaksi, log aktivitas, 
 7. **NFR-02**: pagination 10 baris pada Produk, Riwayat, dan Pengguna (`Pagination` di `components/ui.jsx`), kembali ke halaman 1 saat filter berubah.
 8. **NFR-03**: timer idle 30 menit di `App.jsx`; sesi hanya diperpanjang oleh aktivitas nyata (`touchSession()`), tidak lagi saat sesi dibaca.
 
-### Tahap 3 — penguatan dokumen dan uji — **sisa**
+### Tahap 3 — penguatan dokumen dan uji — **selesai**
 
-9. Uji regresi formal 19 FR di kedua varian dan perbarui matriks bukti di `docs/AUDIT.md`.
+9. Uji regresi formal 19 FR di kedua varian: **selesai 18 November 2026**. 22 skenario (TC-01…TC-12 dari SRS 7.5 ditambah FR-09, FR-10, FR-11, FR-14, FR-16, FR-18, FR-19, NFR-01) lulus di kedua varian tanpa error JS; matriks bukti per skenario ada di `docs/AUDIT.md` bagian 5.
 10. ~~Tambahkan catatan Tahap 2 (diskon item, profil, pagination, idle) ke SRS Bab 8 sebagai catatan implementasi versi 1.5.~~ Selesai: SRS naik ke 1.6 dan Bab 2–6 dinyatakan sebagai rencana (Bab 1.2, 1.4, 2.1, 2.4, 6.3).
 11. Opsional: tampilkan foto profil pada topbar versi-lanjutan (sekarang avatar memakai inisial; foto tampil di halaman Profil dan daftar Pengguna), dan samakan ukuran halaman pagination (7–8 di versi-murni vs 10 di versi-lanjutan).
 
