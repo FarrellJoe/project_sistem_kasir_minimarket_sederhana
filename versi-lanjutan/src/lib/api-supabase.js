@@ -500,11 +500,28 @@ export async function listUsers() {
 
 export async function saveUser(payload, session) {
   if (!payload.id) {
-    fail(
-      'Menambah akun baru memerlukan Edge Function admin-create-user (service_role). '
-      + 'Untuk sementara, buat akun lewat Supabase Dashboard → Authentication → Users.',
-      'edge-function',
-    );
+    /* Pembuatan akun Auth memerlukan service_role, jadi lewat Edge Function. */
+    const { data, error } = await client().functions.invoke('admin-create-user', {
+      body: {
+        nama: payload.nama,
+        username: payload.username,
+        email: payload.email,
+        role: payload.role,
+        password: payload.password,
+        isActive: payload.isActive !== false,
+      },
+    });
+    if (error) {
+      fail(
+        /Failed to send|not found|404/i.test(error.message)
+          ? 'Edge Function admin-create-user belum di-deploy. Jalankan: supabase functions deploy admin-create-user'
+          : (data?.error || error.message),
+        data?.code || 'edge-function',
+      );
+    }
+    if (data?.error) fail(data.error, data.code || 'edge-function');
+    await logActivity({ action: 'user.create', entity: 'user', entityId: data.user.id, summary: data.user.nama }, session);
+    return data.user;
   }
   const row = {
     nama: String(payload.nama || '').trim(),
@@ -545,12 +562,20 @@ export async function toggleUser({ id, isActive }, session) {
   return userFromRow(data);
 }
 
-export async function resetUserPassword() {
-  fail(
-    'Reset password pengguna lain memerlukan Edge Function admin-reset-password (service_role). '
-    + 'Untuk sementara, reset lewat Supabase Dashboard → Authentication → Users.',
-    'edge-function',
-  );
+export async function resetUserPassword({ id, password }) {
+  const { data, error } = await client().functions.invoke('admin-reset-password', {
+    body: { id, password },
+  });
+  if (error) {
+    fail(
+      /Failed to send|not found|404/i.test(error.message)
+        ? 'Edge Function admin-reset-password belum di-deploy. Jalankan: supabase functions deploy admin-reset-password'
+        : (data?.error || error.message),
+      data?.code || 'edge-function',
+    );
+  }
+  if (data?.error) fail(data.error, data.code || 'edge-function');
+  return { ok: true, id };
 }
 
 /* ---------- profil sendiri ---------- */
