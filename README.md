@@ -9,6 +9,14 @@ Proyek mata kuliah Web Based Programming (Sistem Informasi, SATU University). Re
 | `docs/` | SRS (versi 1.7, termasuk ekspor PDF), design system, laporan audit, dan mockup Figma. |
 | `supabase/` | Lapisan basis data untuk versi-lanjutan: skema, RLS, RPC, seed, dan uji lokal (lihat `supabase/README.md`). |
 
+## Demo
+
+- Versi React (versi-lanjutan): <https://farrelljoe.github.io/project_sistem_kasir_minimarket_sederhana/>
+- Versi HTML murni (versi-murni): <https://farrelljoe.github.io/project_sistem_kasir_minimarket_sederhana/murni/>
+
+Kedua alamat itu dibangun dan dipasang otomatis oleh GitHub Actions setiap kali ada push ke
+`main` (`.github/workflows/pages.yml`). Tidak ada langkah deploy manual.
+
 ## Menjalankan
 
 ### versi-murni (tanpa instalasi)
