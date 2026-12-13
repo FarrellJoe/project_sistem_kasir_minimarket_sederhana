@@ -343,7 +343,7 @@ export default function Kasir() {
                 className="pl-10 pr-14"
                 aria-label="Cari produk"
               />
-              <kbd className="absolute right-2 top-1/2 hidden -translate-y-1/2 rounded border border-slate-200 px-1.5 py-0.5 text-sm text-ink-muted sm:block">F1</kbd>
+              <kbd className="absolute right-2 top-1/2 hidden -translate-y-1/2 rounded-lg border border-slate-200 px-1.5 py-0.5 text-sm text-ink-muted sm:block">F1</kbd>
             </div>
             <Button type="submit" className="shrink-0">
               <Barcode size={18} /> Tambah
@@ -360,7 +360,7 @@ export default function Kasir() {
                       type="button"
                       onClick={() => (soldOut ? notify(product.name + ' sedang habis.', 'error') : add(product))}
                       className={cn(
-                        'flex w-full items-center gap-3 rounded-md px-3 py-2 text-left',
+                        'flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left',
                         soldOut ? 'cursor-not-allowed opacity-70' : 'hover:bg-primary-tint',
                       )}
                     >

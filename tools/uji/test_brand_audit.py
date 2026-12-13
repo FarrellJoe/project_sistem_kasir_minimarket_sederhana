@@ -66,6 +66,14 @@ class BrandAuditJsx(unittest.TestCase):
         d = self._jsx('<div className="rounded-2xl" />')
         self.assertIn("radius-not-allowed", [f.kind for f in ba.audit_jsx(d, TOK)])
 
+    def test_allows_rounded_declared_in_tailwind(self):
+        d = tempfile.mkdtemp()
+        with open(os.path.join(d, "tailwind.config.js"), "w", encoding="utf-8") as fh:
+            fh.write("borderRadius: { sm: '8px', md: '12px', card: '12px' }")
+        with open(os.path.join(d, "a.jsx"), "w", encoding="utf-8") as fh:
+            fh.write('<div className="rounded-card" />')
+        self.assertEqual([], [f for f in ba.audit_jsx(d, TOK) if f.kind == "radius-not-allowed"])
+
     def test_allows_mapped_rounded(self):
         d = self._jsx('<div className="rounded-lg" />')
         self.assertEqual([f for f in ba.audit_jsx(d, TOK) if f.kind == "radius-not-allowed"], [])

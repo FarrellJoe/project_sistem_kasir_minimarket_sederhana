@@ -108,7 +108,7 @@ export default function Pengaturan() {
             <Input type="number" min="0" step="1" {...register('defaultMinStock')} />
           </Field>
           <label className="flex items-center gap-2 pt-6 text-sm">
-            <input type="checkbox" className="h-4 w-4 rounded border-slate-300" {...register('roundTo100')} />
+            <input type="checkbox" className="h-4 w-4 rounded-lg border-slate-300" {...register('roundTo100')} />
             Bulatkan total ke Rp100 terdekat
           </label>
 

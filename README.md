@@ -70,6 +70,15 @@ Kredensial ini hanya untuk demo dan tidak ditampilkan pada halaman login. Ganti 
 - Pengaturan: identitas toko, PPN, pembulatan, metode pembayaran, cadangan JSON/CSV.
 - Shortcut kasir: `F1` cari, `F4` diskon, `F9` batal, `Enter` proses bayar.
 
+## Brand
+
+- `docs/brand-guidelines.md` dan `docs/Brand Guidelines - Brahamart.pdf` — spesifikasi resmi logo,
+  warna, tipografi, dan bentuk. Angkanya berasal dari `brand/tokens.json`; jangan sunting dokumen
+  manual, jalankan `python3 tools/gen_brand_doc.py`.
+- Logo kanonik ada di `brand/` (simbol 1x/2x/3x dan lockup), disalin ke folder aset kedua varian.
+- `python3 tools/brand_audit.py --mode css --root versi-murni` dan `--mode jsx --root versi-lanjutan`
+  memeriksa penyimpangan; keduanya harus melaporkan 0 temuan sebelum rilis.
+
 ## Dokumen
 
 - `docs/SRS Website Sistem Kasir Minimarket Sederhana.md` — SRS v1.8. Bab 2–6 adalah rencana/acuan kebutuhan; Bab 8 memuat catatan implementasi: perbedaan rencana vs kode, pemetaan nama field Indonesia ↔ Inggris, batasan keamanan, keterangan dua varian, dan status teknologi terhadap Bab 2.7.

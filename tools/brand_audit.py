@@ -105,8 +105,28 @@ def audit_css(root: str, tokens: dict) -> list[Finding]:
     return findings
 
 
+def _tailwind_radius(root: str) -> dict:
+    """Ambil borderRadius dari tailwind.config.js bila ada: nama -> px."""
+    path = os.path.join(root, "tailwind.config.js")
+    if not os.path.exists(path):
+        return {}
+    text = _read(path)
+    block = re.search(r"borderRadius\s*:\s*\{([^}]*)\}", text)
+    if not block:
+        return {}
+    out = {}
+    for m in re.finditer(r"([A-Za-z0-9_-]+)\s*:\s*['\"](\d+)px['\"]", block.group(1)):
+        out[m.group(1)] = int(m.group(2))
+    return out
+
+
 def audit_jsx(root: str, tokens: dict) -> list[Finding]:
     findings: list[Finding] = []
+    radius_ok = set(tokens.get("radius", {}).values()) or ALLOWED_RADIUS_PX
+    allowed_sizes = {name.replace("rounded-", "") for name in ROUNDED_MAP}
+    for name, px in _tailwind_radius(root).items():
+        if px in radius_ok:
+            allowed_sizes.add(name)
     for path in _iter_files(root, (".jsx", ".tsx", ".js")):
         text = _read(path)
         for m in re.finditer(r"`[^`]*`", text, re.S):
@@ -119,7 +139,7 @@ def audit_jsx(root: str, tokens: dict) -> list[Finding]:
             if size is None and not side:
                 findings.append(Finding(path, _line_of(text, m.start()), "radius-not-allowed", name))
                 continue
-            if size and f"rounded-{size}" not in ROUNDED_MAP and size not in {"none"}:
+            if size and size not in allowed_sizes and size not in {"none"}:
                 findings.append(Finding(path, _line_of(text, m.start()), "radius-not-allowed", name))
     return findings
 

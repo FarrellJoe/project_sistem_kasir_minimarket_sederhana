@@ -60,7 +60,7 @@ export default function Layout({ title, subtitle, actions, children }) {
       >
         <div className="flex items-center gap-2 px-5 py-5">
           <BrandMark />
-          <button type="button" className="ml-auto rounded p-1 lg:hidden" onClick={() => setMenuOpen(false)} aria-label="Tutup navigasi">
+          <button type="button" className="ml-auto rounded-lg p-1 lg:hidden" onClick={() => setMenuOpen(false)} aria-label="Tutup navigasi">
             <X size={18} />
           </button>
         </div>
@@ -102,7 +102,7 @@ export default function Layout({ title, subtitle, actions, children }) {
               <strong className="block truncate text-sm">{session?.nama || 'Pengguna'}</strong>
               <span className="block text-sm text-indigo-200/80">{session?.staffCode || ''}</span>
             </span>
-            <button type="button" onClick={handleLogout} className="rounded p-1.5 hover:bg-white/10" aria-label="Keluar">
+            <button type="button" onClick={handleLogout} className="rounded-lg p-1.5 hover:bg-white/10" aria-label="Keluar">
               <LogOut size={16} />
             </button>
           </div>
