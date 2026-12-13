@@ -6,6 +6,7 @@ import {
 import { useSessionStore } from '../stores';
 import { initials } from '../lib/format';
 import { logout } from '../lib/api';
+import BrandMark from './BrandMark';
 import { Badge, Button, cn } from './ui';
 
 const HINTS = {
@@ -58,15 +59,7 @@ export default function Layout({ title, subtitle, actions, children }) {
         )}
       >
         <div className="flex items-center gap-2 px-5 py-5">
-          <span className="relative grid h-9 w-9 shrink-0 place-items-center overflow-hidden rounded-[9px] bg-white" aria-hidden="true">
-            {/* Mark diperbesar seperti versi-murni (gambar 88 px di tile 36 px) agar keranjang terbaca jelas. */}
-            <img
-              src={`${import.meta.env.BASE_URL}brand/brahamart-mark.png`}
-              alt=""
-              className="absolute left-1/2 top-1/2 h-[88px] w-[88px] max-w-none -translate-x-1/2 -translate-y-1/2 object-contain"
-            />
-          </span>
-          <span className="font-heading text-lg font-semibold">Brahamart</span>
+          <BrandMark />
           <button type="button" className="ml-auto rounded p-1 lg:hidden" onClick={() => setMenuOpen(false)} aria-label="Tutup navigasi">
             <X size={18} />
           </button>

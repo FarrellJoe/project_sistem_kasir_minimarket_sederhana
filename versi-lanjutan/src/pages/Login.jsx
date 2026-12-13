@@ -7,6 +7,7 @@ import { Eye, EyeOff, Loader2 } from 'lucide-react';
 import { login } from '../lib/api';
 import { useSessionStore } from '../stores';
 import { Button, Input } from '../components/ui';
+import BrandMark from '../components/BrandMark';
 
 const schema = z.object({
   identifier: z.string().trim().min(1, 'Username atau email wajib diisi.'),
@@ -46,18 +47,7 @@ export default function Login() {
     <main className="grid min-h-screen lg:grid-cols-2">
       <section className="hidden flex-col justify-between bg-sidebar p-10 text-white lg:flex">
         <div className="flex items-center gap-3">
-          <span className="relative grid h-12 w-12 place-items-center overflow-hidden rounded-xl bg-white" aria-hidden="true">
-            {/* Ukuran mark mengikuti versi-murni: gambar 128 px di tile 48 px. */}
-            <img
-              src={`${import.meta.env.BASE_URL}brand/brahamart-mark.png`}
-              alt=""
-              className="absolute left-1/2 top-1/2 h-32 w-32 max-w-none -translate-x-1/2 -translate-y-1/2 object-contain"
-            />
-          </span>
-          <div>
-            <strong className="block font-heading text-xl">Brahamart</strong>
-            <span className="text-sm text-indigo-200">Sistem POS Minimarket Sederhana</span>
-          </div>
+          <BrandMark size="lg" subtitle="Sistem POS Minimarket" />
         </div>
 
         <div className="max-w-md space-y-4">
