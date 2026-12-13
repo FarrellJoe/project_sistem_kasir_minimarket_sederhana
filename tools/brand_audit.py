@@ -25,6 +25,12 @@ VAR_DEF_RE = re.compile(r"(--[A-Za-z0-9_-]+)\s*:")
 FONT_RE = re.compile(r"font-family\s*:\s*([^;}]+)")
 TW_DYNAMIC_RE = re.compile(r"(?:bg|text|border|ring|from|via|to|fill|stroke|divide|outline)-\$\{")
 TW_DYNAMIC_TAIL_RE = re.compile(r"\$\{[^}]+\}-(?:50|[1-9]00)\b")
+TAILWIND_HUES = {"slate","gray","zinc","neutral","stone","red","orange","amber","yellow","lime","green",
+                 "emerald","teal","cyan","sky","blue","indigo","violet","purple","fuchsia","pink","rose"}
+COLOR_CLASS_RE = re.compile(
+    r"\b(?:bg|text|border|ring|from|via|to|fill|stroke|divide|outline|decoration|placeholder|accent|caret)"
+    r"-([a-z]{3,})(?:-(\d{2,3}))?\b")
+ARB_FONT_RE = re.compile(r"\btext-\[(\d+)px\]")
 ROUNDED_RE = re.compile(r"\brounded(" + SIDE + r")(-([a-z0-9]+))?\b")
 
 
@@ -120,8 +126,24 @@ def _tailwind_radius(root: str) -> dict:
     return out
 
 
+def audit_config(root: str, tokens: dict) -> list[Finding]:
+    """Hex di tailwind.config.js harus berasal dari palet kanonik."""
+    path = os.path.join(root, "tailwind.config.js")
+    if not os.path.exists(path):
+        return []
+    text = _read(path)
+    palette = allowed_hex(tokens)
+    findings = []
+    for m in HEX_RE.finditer(text):
+        if _norm_hex(m.group(0)) not in palette:
+            findings.append(Finding(path, _line_of(text, m.start()), "hex-outside-palette", m.group(0)))
+    return findings
+
+
 def audit_jsx(root: str, tokens: dict) -> list[Finding]:
     findings: list[Finding] = []
+    ramp_hues = {name.rsplit("-", 1)[0] for name in tokens.get("color", {})}
+    scale = set(tokens.get("type", {}).values())
     radius_ok = set(tokens.get("radius", {}).values()) or ALLOWED_RADIUS_PX
     allowed_sizes = {name.replace("rounded-", "") for name in ROUNDED_MAP}
     for name, px in _tailwind_radius(root).items():
@@ -133,6 +155,16 @@ def audit_jsx(root: str, tokens: dict) -> list[Finding]:
             chunk = m.group(0)
             if TW_DYNAMIC_RE.search(chunk) or TW_DYNAMIC_TAIL_RE.search(chunk):
                 findings.append(Finding(path, _line_of(text, m.start()), "dynamic-tailwind-class", chunk.strip()[:60]))
+        for m in COLOR_CLASS_RE.finditer(text):
+            hue, step = m.group(1), m.group(2)
+            if hue in TAILWIND_HUES:
+                if hue not in ramp_hues:
+                    findings.append(Finding(path, _line_of(text, m.start()), "hex-outside-palette", m.group(0)))
+                elif step and f"{hue}-{step}" not in tokens["color"]:
+                    findings.append(Finding(path, _line_of(text, m.start()), "hex-outside-palette", m.group(0)))
+        for m in ARB_FONT_RE.finditer(text):
+            if int(m.group(1)) not in scale:
+                findings.append(Finding(path, _line_of(text, m.start()), "type-outside-scale", m.group(0)))
         for m in ROUNDED_RE.finditer(text):
             side, dash, size = m.group(1), m.group(2), m.group(3)
             name = "rounded" + (f"-{side}" if side else "") + (f"-{size}" if dash else "")
@@ -146,12 +178,17 @@ def audit_jsx(root: str, tokens: dict) -> list[Finding]:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--mode", choices=["css", "jsx"], required=True)
+    ap.add_argument("--mode", choices=["css", "jsx", "config"], required=True)
     ap.add_argument("--root", required=True)
     ap.add_argument("--tokens", default="brand/tokens.json")
     args = ap.parse_args()
     tokens = load_tokens(args.tokens)
-    findings = audit_css(args.root, tokens) if args.mode == "css" else audit_jsx(args.root, tokens)
+    if args.mode == "css":
+        findings = audit_css(args.root, tokens)
+    elif args.mode == "jsx":
+        findings = audit_jsx(args.root, tokens) + audit_config(args.root, tokens)
+    else:
+        findings = audit_config(args.root, tokens)
     for f in findings:
         rel = os.path.relpath(f.path).replace("\\", "/")
         print(f"{rel}:{f.line}: {f.kind}: {f.value}")

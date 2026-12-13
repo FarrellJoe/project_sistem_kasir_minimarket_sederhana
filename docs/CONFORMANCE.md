@@ -51,7 +51,7 @@ Fitur yang SRS sebut **ditunda** (bukan celah): tahan transaksi, log aktivitas, 
 
 | Butir | versi-murni | versi-lanjutan | Status |
 | --- | --- | --- | --- |
-| Logo Brahamart | `Brahamart_keranjang-removebg-preview.png` di 9 halaman + login | **Baru diperbaiki**: PNG yang sama di `public/brand/`, kotak putih di sidebar dan panel login | Sesuai |
+| Logo Brahamart | `brand/logo-symbol@2x.png` di 9 halaman + login | **Baru diperbaiki**: PNG yang sama di `public/brand/`, kotak putih di sidebar dan panel login | Sesuai |
 | Nama merek | "Brahamart" konsisten | "Brahamart" | Sesuai |
 | Token warna | `#4F46E5`, `#312E81`, `#F59E0B`, `#22C55E`, `#EF4444`, `#3B82F6` | idem via `tailwind.config.js` | Sesuai |
 | Tipografi | Poppins (judul) + Inter (isi), ≥14 px | idem, `small` dipaksa 14 px | Sesuai |

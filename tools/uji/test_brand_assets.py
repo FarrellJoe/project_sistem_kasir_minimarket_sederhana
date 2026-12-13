@@ -3,12 +3,17 @@ import sys
 import tempfile
 import unittest
 
-from PIL import Image
+import importlib.util
+
+HAVE_PIL = importlib.util.find_spec("PIL") is not None
+if HAVE_PIL:
+    from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import make_brand_assets as mb
 
 
+@unittest.skipUnless(HAVE_PIL, "butuh Pillow untuk membuat aset")
 class BrandAssets(unittest.TestCase):
     def setUp(self):
         self.dir = tempfile.mkdtemp()

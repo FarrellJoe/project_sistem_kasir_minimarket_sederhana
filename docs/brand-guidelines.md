@@ -37,6 +37,7 @@ Palet terdiri dari ramp dan alias semantik. Komponen memakai alias; nilai mentah
 | slate-600 | #475569 |
 | slate-700 | #334155 |
 | slate-800 | #1E293B |
+| slate-900 | #0F172A |
 | indigo-50 | #EEF2FF |
 | indigo-100 | #E0E7FF |
 | indigo-200 | #C7D2FE |
@@ -47,13 +48,19 @@ Palet terdiri dari ramp dan alias semantik. Komponen memakai alias; nilai mentah
 | indigo-800 | #312E81 |
 | green-50 | #F0FDF4 |
 | green-100 | #DCFCE7 |
+| green-200 | #BBF7D0 |
 | green-500 | #22C55E |
+| green-600 | #16A34A |
 | green-700 | #15803D |
 | green-800 | #166534 |
 | amber-50 | #FFFBEB |
 | amber-100 | #FEF3C7 |
+| amber-200 | #FDE68A |
 | amber-500 | #F59E0B |
+| amber-600 | #D97706 |
+| amber-700 | #B45309 |
 | amber-800 | #A34100 |
+| amber-900 | #78350F |
 | red-50 | #FEF2F2 |
 | red-100 | #FEE2E2 |
 | red-500 | #EF4444 |
@@ -134,10 +141,15 @@ Status tidak boleh disampaikan dengan warna saja; selalu ada label teks.
 
 ## Selisih yang disengaja
 
-Nilai berikut dibiarkan berbeda dari skala dan dicatat agar tidak dianggap bug:
+Ukuran teks berikut dipakai di CSS tetapi berada di luar skala resmi. Semuanya dibiarkan karena selisihnya lebih dari 1 px; hanya selisih ≤ 1 px yang dinormalisasi. Daftar ini dihitung ulang dari berkas CSS setiap kali dokumen dibuat, jadi tidak bisa menyimpang dari kode.
 
-- Ukuran 21, 28, dan 56 px pada beberapa layar: selisih lebih dari 1 px, dinormalisasi hanya bila selisih ≤ 1 px.
-- Emoji produk 56 px dan 78 px: konten, bukan tipografi antarmuka.
-- Padding lama tidak diubah pada iterasi ini.
+- 20 px — dipakai di dashboard.css, products.css, reports.css, transactions.css, users.css
+- 21 px — dipakai di cashier.css, stock.css, transactions.css
+- 22 px — dipakai di reports.css, stock.css, users.css
+- 28 px — dipakai di cashier.css, products.css
+- 29 px — dipakai di cashier.css
+- 30 px — dipakai di products.css
+- 56 px — dipakai di products.css
+- 78 px — dipakai di products.css
 
 Tabel pemetaan lengkap ada di `docs/superpowers/specs/radius-map.txt`, `color-map.txt`, dan `type-map.txt`.

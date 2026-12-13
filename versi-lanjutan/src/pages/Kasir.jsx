@@ -315,7 +315,7 @@ export default function Kasir() {
         </div>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-ink-muted">
           <span className="inline-flex items-center gap-2">
-            <span className="h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true" />
+            <span className="h-2 w-2 rounded-full bg-green-500" aria-hidden="true" />
             Lokal · siap transaksi
           </span>
           <span>Struk hari ini: <strong className="text-ink tnum">{todayReceipts}</strong></span>
@@ -416,7 +416,7 @@ export default function Kasir() {
                         <strong className="block text-ink">{item.emoji} {item.name}</strong>
                         <span className="text-sm text-ink-muted">{item.sku} · {money(item.price)} / {item.unit}</span>
                         {lineDiscount ? (
-                          <span className="block text-sm font-medium text-emerald-700">Diskon item: − {money(lineDiscount)}</span>
+                          <span className="block text-sm font-medium text-green-700">Diskon item: − {money(lineDiscount)}</span>
                         ) : null}
                         <button
                           type="button"
@@ -501,7 +501,7 @@ export default function Kasir() {
           <dl className="grid gap-2 text-sm">
             <div className="flex justify-between"><dt className="text-ink-muted">Subtotal</dt><dd className="tnum">{money(totals.grossSubtotal)}</dd></div>
             {totals.itemDiscount ? (
-              <div className="flex justify-between"><dt className="text-ink-muted">Diskon item</dt><dd className="text-emerald-700 tnum">− {money(totals.itemDiscount)}</dd></div>
+              <div className="flex justify-between"><dt className="text-ink-muted">Diskon item</dt><dd className="text-green-700 tnum">− {money(totals.itemDiscount)}</dd></div>
             ) : null}
             <div className="flex justify-between"><dt className="text-ink-muted">Diskon transaksi</dt><dd className="tnum">{money(totals.transactionDiscount)}</dd></div>
             <div className="flex justify-between"><dt className="text-ink-muted">PPN {settings?.vatRate ?? 11}%</dt><dd className="text-ink-muted">Sudah termasuk</dd></div>
@@ -509,7 +509,7 @@ export default function Kasir() {
 
           <div className="rounded-lg bg-primary px-4 py-3 text-white">
             <span className="text-sm text-indigo-100">Total bayar</span>
-            <strong className="block font-heading text-3xl font-bold tnum">{money(total)}</strong>
+            <strong className="block font-heading text-[36px] leading-none font-bold tnum">{money(total)}</strong>
           </div>
 
           {method === 'Tunai' ? (
@@ -538,7 +538,7 @@ export default function Kasir() {
 
           <div className="flex items-center justify-between rounded-lg bg-slate-50 px-3 py-2 text-sm">
             <span className="text-ink-muted">Kembalian</span>
-            <strong className="text-lg text-emerald-600 tnum">{money(change)}</strong>
+            <strong className="text-lg text-green-600 tnum">{money(change)}</strong>
           </div>
 
           <Button size="lg" className="mt-auto w-full" disabled={!items.length || saleMutation.isPending} onClick={() => setPaymentOpen(true)}>
@@ -638,9 +638,9 @@ export default function Kasir() {
         }
       >
         <dl className="grid gap-2 text-sm">
-          <div className="flex justify-between"><dt className="text-ink-muted">Total tagihan</dt><dd className="font-semibold tnum">{money(total)}</dd></div>
+          <div className="flex justify-between"><dt className="text-ink-muted">Total tagihan</dt><dd className="text-[32px] leading-none font-bold tnum">{money(total)}</dd></div>
           <div className="flex justify-between"><dt className="text-ink-muted">Uang diterima</dt><dd className="tnum">{money(method === 'Tunai' ? cashValue : total)}</dd></div>
-          <div className="flex justify-between"><dt className="text-ink-muted">Kembalian</dt><dd className="font-semibold text-emerald-600 tnum">{money(method === 'Tunai' ? change : 0)}</dd></div>
+          <div className="flex justify-between"><dt className="text-ink-muted">Kembalian</dt><dd className="text-[32px] leading-none font-bold text-green-700 tnum">{money(method === 'Tunai' ? change : 0)}</dd></div>
         </dl>
       </Dialog>
 

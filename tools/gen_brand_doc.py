@@ -13,6 +13,29 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 SECTIONS: list[tuple[str, list]] = []
 
+import re as _re  # noqa: E402
+
+CSS_DIR = os.path.join(REPO, "versi-murni/assets/css")
+
+
+def left_over_sizes() -> list[str]:
+    """Ukuran font di CSS yang tidak ada di skala token (bukti, bukan klaim)."""
+    with open(os.path.join(REPO, "brand/tokens.json"), encoding="utf-8") as fh:
+        scale = set(json.load(fh)["type"].values())
+    found = {}
+    for name in sorted(os.listdir(CSS_DIR)):
+        if not name.endswith(".css"):
+            continue
+        with open(os.path.join(CSS_DIR, name), encoding="utf-8") as fh:
+            text = fh.read()
+        for m in _re.finditer(r"font-size\s*:\s*(\d+)px", text):
+            px = int(m.group(1))
+            if px not in scale:
+                found.setdefault(px, set()).add(name)
+    if not found:
+        return ["Tidak ada: semua ukuran font sudah di skala."]
+    return [f"{px} px — dipakai di {', '.join(sorted(files))}" for px, files in sorted(found.items())]
+
 
 def build(tokens: dict) -> list[tuple[str, list]]:
     color = tokens["color"]
@@ -85,11 +108,11 @@ def build(tokens: dict) -> list[tuple[str, list]]:
                     "Gambar dekoratif memakai `alt` kosong; logo tidak diulang sebagai teks."]),
         ]),
         ("Selisih yang disengaja", [
-            ("p", "Nilai berikut dibiarkan berbeda dari skala dan dicatat agar tidak dianggap bug:"),
-            ("ul", ["Ukuran 21, 28, dan 56 px pada beberapa layar: selisih lebih dari 1 px, "
-                    "dinormalisasi hanya bila selisih ≤ 1 px.",
-                    "Emoji produk 56 px dan 78 px: konten, bukan tipografi antarmuka.",
-                    "Padding lama tidak diubah pada iterasi ini."]),
+            ("p", "Ukuran teks berikut dipakai di CSS tetapi berada di luar skala resmi. Semuanya "
+                  "dibiarkan karena selisihnya lebih dari 1 px; hanya selisih ≤ 1 px yang "
+                  "dinormalisasi. Daftar ini dihitung ulang dari berkas CSS setiap kali dokumen "
+                  "dibuat, jadi tidak bisa menyimpang dari kode."),
+            ("ul", left_over_sizes()),
             ("p", "Tabel pemetaan lengkap ada di `docs/superpowers/specs/radius-map.txt`, "
                   "`color-map.txt`, dan `type-map.txt`."),
         ]),
@@ -147,10 +170,18 @@ def to_html(sections, tokens) -> str:
     return f"""<!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
 <title>Brand Guidelines — Brahamart</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+
 <style>
+  @font-face {{ font-family: 'Poppins'; src: url('assets/fonts/poppins-600.woff2') format('woff2');
+    font-weight: 600; font-style: normal; font-display: block; }}
+  @font-face {{ font-family: 'Poppins'; src: url('assets/fonts/poppins-700.woff2') format('woff2');
+    font-weight: 700; font-style: normal; font-display: block; }}
+  @font-face {{ font-family: 'Inter'; src: url('assets/fonts/inter-400.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: block; }}
+  @font-face {{ font-family: 'Inter'; src: url('assets/fonts/inter-500.ttf') format('truetype'); font-weight: 500; font-style: normal; font-display: block; }}
+  @font-face {{ font-family: 'Inter'; src: url('assets/fonts/inter-600.ttf') format('truetype'); font-weight: 600; font-style: normal; font-display: block; }}
+  @font-face {{ font-family: 'Inter'; src: url('assets/fonts/inter-700.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: block; }}
+  @font-face {{ font-family: 'Poppins'; src: url('assets/fonts/poppins-600.ttf') format('truetype'); font-weight: 600; font-style: normal; font-display: block; }}
+  @font-face {{ font-family: 'Poppins'; src: url('assets/fonts/poppins-700.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: block; }}
   @page {{ size: A4; margin: 18mm 16mm; }}
   body {{ font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; color: {tokens['color']['slate-800']};
          font-size: 11pt; line-height: 1.55; }}

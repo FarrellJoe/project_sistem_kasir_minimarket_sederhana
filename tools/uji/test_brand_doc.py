@@ -1,5 +1,6 @@
 import json
 import os
+import re
 import unittest
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -38,6 +39,14 @@ class BrandDoc(unittest.TestCase):
 
     def test_deliberate_deviations_section(self):
         self.assertIn("Selisih yang disengaja", self.doc)
+
+    def test_pdf_embeds_brand_fonts(self):
+        with open(os.path.join(REPO, "docs/Brand Guidelines - Brahamart.pdf"), "rb") as fh:
+            raw = fh.read()
+        fonts = {f.decode() for f in re.findall(rb"/BaseFont\s*/([A-Za-z0-9+\-]+)", raw)}
+        joined = " ".join(fonts)
+        self.assertIn("Inter", joined, f"PDF tidak meng-embed Inter: {sorted(fonts)}")
+        self.assertIn("Poppins", joined, f"PDF tidak meng-embed Poppins: {sorted(fonts)}")
 
     def test_html_version_exists_for_pdf(self):
         self.assertTrue(os.path.exists(HTML))

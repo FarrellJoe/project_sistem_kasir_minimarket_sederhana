@@ -99,7 +99,7 @@ Uji browser otomatis memakai CDP dengan skrip di `tools/uji/` (`cdp.mjs` driver 
 - **Kunci localStorage sama di kedua varian**: `kasir_users`, `kasir_session`, `kasir_products`, `kasir_categories`, `kasir_transactions`, `kasir_stock_movements`, `kasir_settings`, `kasir_activity`, `kasir_holds`, `kasir_shifts`.
 - **Titik ganti backend**: hanya `versi-lanjutan/src/lib/api.js` (semua fungsi `async`) dan `versi-murni/assets/js/product-store.js`.
 - **Token desain**: indigo `#4F46E5`, sidebar `#312E81`, amber `#F59E0B`, hijau `#22C55E`, merah `#EF4444`, biru `#3B82F6`; Poppins untuk judul, Inter untuk isi; teks isi minimal 14 px.
-- **Aset merek**: `versi-lanjutan/public/brand/brahamart-mark.png` (dipakai sidebar & login) harus tetap sama berkasnya dengan `versi-murni/assets/img/Brahamart_keranjang-removebg-preview.png`.
+- **Aset merek**: `brand/logo-symbol@1x/@2x/@3x.png` (dipakai sidebar & login) disalin ke `versi-murni/assets/img/` dan `versi-lanjutan/public/brand/`; berkas lama `brahamart-mark.png` dan `Brahamart_keranjang-removebg-preview.png` tidak dipakai UI lagi.
 - **Format nomor**: transaksi `TRX-YYYYMMDD-NNNN`, staf `KSR-0881` / `ADM-0101`.
 
 ## 7. Jebakan yang sudah ditemui (jangan diulang)

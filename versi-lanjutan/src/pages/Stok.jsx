@@ -182,7 +182,7 @@ export default function Stok() {
                 const positive = Number(movement.quantity) > 0;
                 return (
                   <li key={movement.id} className="flex items-start gap-3 px-5 py-3">
-                    <span className={`mt-1 ${positive ? 'text-emerald-600' : 'text-danger'}`} aria-hidden="true">
+                    <span className={`mt-1 ${positive ? 'text-green-600' : 'text-danger'}`} aria-hidden="true">
                       {positive ? <PackagePlus size={16} /> : <PackageMinus size={16} />}
                     </span>
                     <div className="min-w-0 flex-1">
@@ -192,7 +192,7 @@ export default function Stok() {
                       </span>
                       <span className="block text-sm text-ink-muted">{dateTime(movement.createdAt)}</span>
                     </div>
-                    <span className={`text-sm font-semibold tnum ${positive ? 'text-emerald-600' : 'text-danger'}`}>
+                    <span className={`text-sm font-semibold tnum ${positive ? 'text-green-600' : 'text-danger'}`}>
                       {positive ? '+' : ''}{movement.quantity}
                     </span>
                   </li>

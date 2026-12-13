@@ -58,7 +58,7 @@ export default function Layout({ title, subtitle, actions, children }) {
           menuOpen ? 'translate-x-0' : '-translate-x-full',
         )}
       >
-        <div className="flex items-center gap-2 px-5 py-5">
+        <div className="flex items-center gap-2 px-4 py-3.5">
           <BrandMark />
           <button type="button" className="ml-auto rounded-lg p-1 lg:hidden" onClick={() => setMenuOpen(false)} aria-label="Tutup navigasi">
             <X size={18} />

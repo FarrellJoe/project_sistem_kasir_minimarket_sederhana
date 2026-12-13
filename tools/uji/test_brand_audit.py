@@ -1,4 +1,4 @@
-import unittest, tempfile, os, sys
+import json, unittest, tempfile, os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import brand_audit as ba
 
@@ -52,6 +52,48 @@ class BrandsAuditCss(unittest.TestCase):
     def test_allows_token_font_family(self):
         d = tmpcss(".x{font-family:var(--font-heading)}\n:root{--font-heading:'Poppins'}\n")
         self.assertEqual([], [f for f in ba.audit_css(d, TOK) if f.kind == "font-not-allowed"])
+
+
+REAL = None
+
+
+def real_tokens():
+    global REAL
+    if REAL is None:
+        path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "..", "brand/tokens.json")
+        with open(os.path.abspath(path), encoding="utf-8") as fh:
+            REAL = json.load(fh)
+    return REAL
+
+
+class BrandAuditColors(unittest.TestCase):
+    def _write(self, files):
+        d = tempfile.mkdtemp()
+        for name, text in files.items():
+            with open(os.path.join(d, name), "w", encoding="utf-8") as fh:
+                fh.write(text)
+        return d
+
+    def test_flags_tailwind_hue_outside_ramp(self):
+        d = self._write({"a.jsx": '<div className="bg-emerald-50 text-emerald-700" />'})
+        kinds = [f.kind for f in ba.audit_jsx(d, TOK)]
+        self.assertIn("hex-outside-palette", kinds)
+
+    def test_allows_ramp_hue(self):
+        d = self._write({"a.jsx": '<div className="bg-green-50 text-green-700" />'})
+        self.assertEqual([], [f for f in ba.audit_jsx(d, real_tokens()) if f.kind == "hex-outside-palette"])
+
+    def test_flags_arbitrary_font_size_outside_scale(self):
+        d = self._write({"a.jsx": '<span className="text-[21px]" />'})
+        self.assertIn("type-outside-scale", [f.kind for f in ba.audit_jsx(d, TOK)])
+
+    def test_allows_scale_font_size(self):
+        d = self._write({"a.jsx": '<span className="text-[36px]" />'})
+        self.assertEqual([], [f for f in ba.audit_jsx(d, real_tokens()) if f.kind == "type-outside-scale"])
+
+    def test_flags_hex_in_tailwind_config(self):
+        d = self._write({"tailwind.config.js": "colors: { sidebar: { hover: '#3E3A9E' } }"})
+        self.assertIn("hex-outside-palette", [f.kind for f in ba.audit_config(d, TOK)])
 
 
 class BrandAuditJsx(unittest.TestCase):

@@ -183,7 +183,7 @@ export default function Riwayat() {
                     <span className="tnum">{money(item.subtotal ?? item.price * item.quantity)}</span>
                   </div>
                   {item.discount ? (
-                    <span className="text-sm text-emerald-700">
+                    <span className="text-sm text-green-700">
                       Diskon item {item.discountType === 'percent' ? item.discountValue + '%' : money(item.discountValue) + '/unit'}: − {money(item.discount)}
                     </span>
                   ) : null}
@@ -193,7 +193,7 @@ export default function Riwayat() {
             <dl className="grid gap-1 text-sm">
               <div className="flex justify-between"><dt className="text-ink-muted">Subtotal</dt><dd className="tnum">{money(detail.grossSubtotal ?? detail.subtotal)}</dd></div>
               {detail.itemDiscount ? (
-                <div className="flex justify-between"><dt className="text-ink-muted">Diskon item</dt><dd className="text-emerald-700 tnum">− {money(detail.itemDiscount)}</dd></div>
+                <div className="flex justify-between"><dt className="text-ink-muted">Diskon item</dt><dd className="text-green-700 tnum">− {money(detail.itemDiscount)}</dd></div>
               ) : null}
               <div className="flex justify-between"><dt className="text-ink-muted">Diskon transaksi</dt><dd className="tnum">{money(detail.discount)}</dd></div>
               <div className="flex justify-between font-semibold"><dt>Total</dt><dd className="tnum">{money(detail.total)}</dd></div>
