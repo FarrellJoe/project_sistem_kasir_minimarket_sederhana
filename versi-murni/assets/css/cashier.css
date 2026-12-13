@@ -10,38 +10,9 @@
   color: #fff;
   background: var(--sidebar-bg);
 }
-.pos-brand {
-  display: flex;
-  height: 64px;
-  align-items: center;
-  gap: 10px;
-  padding: 0 4px;
-  color: #fff;
-  font-family: var(--font-heading);
-  font-size: 15px;
-  font-weight: 600;
-  text-decoration: none;
-}
-.pos-brand__icon {
-  position: relative;
-  display: block;
-  width: 36px;
-  height: 36px;
-  flex: none;
-  overflow: hidden;
-  border-radius: 9px;
-  background: #fff;
-}
-.pos-brand__icon img {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 88px;
-  height: 88px;
-  max-width: none;
-  transform: translate(-50%, -50%);
-  object-fit: contain;
-}
+
+
+
 .pos-sidebar__label {
   margin: 18px 8px 8px;
   color: #C7D2FE;
