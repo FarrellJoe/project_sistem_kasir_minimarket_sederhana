@@ -20,9 +20,9 @@
 .settings-backup { margin-top: 22px; }
 .settings-backup > div:first-child p { margin-top: 5px; color: var(--text-secondary); font-size: 14px; }
 .settings-note { padding-top: 12px; border-top: 1px solid var(--border); color: var(--text-secondary); font-size: 14px; }
-.settings-toast { margin: 0 0 14px; padding: 11px 14px; border: 1px solid #BBF7D0; border-radius: 8px; color: #166534; background: #F0FDF4; }
-.settings-toast.is-error, .settings-error { border-color: #FECACA; color: #991B1B; background: #FEF2F2; }
-.settings-error { margin-top: 12px; padding: 11px 14px; border: 1px solid #FECACA; border-radius: 8px; }
+.settings-toast { margin: 0 0 14px; padding: 11px 14px; border: 1px solid #DCFCE7; border-radius: 8px; color: #166534; background: #F0FDF4; }
+.settings-toast.is-error, .settings-error { border-color: #FEE2E2; color: #B91C1C; background: #FEF2F2; }
+.settings-error { margin-top: 12px; padding: 11px 14px; border: 1px solid #FEE2E2; border-radius: 8px; }
 @media (max-width: 640px) {
   .settings-grid { grid-template-columns: 1fr; }
   .settings-field--wide { grid-column: auto; }

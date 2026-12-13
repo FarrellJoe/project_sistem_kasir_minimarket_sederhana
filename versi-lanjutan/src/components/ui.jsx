@@ -54,7 +54,7 @@ const badgeStyles = cva('inline-flex items-center rounded-full px-2.5 py-1 text-
   variants: {
     tone: {
       neutral: 'bg-slate-100 text-ink-muted',
-      success: 'bg-emerald-50 text-emerald-700',
+      success: 'bg-green-50 text-green-700',
       warning: 'bg-amber-50 text-amber-700',
       danger: 'bg-danger-tint text-danger-dark',
       info: 'bg-primary-tint text-primary-hover',
@@ -188,7 +188,7 @@ export function Toast({ message, tone = 'success', onClose }) {
       role="status"
       className={cn(
         'fixed bottom-6 right-6 z-[60] max-w-sm rounded-lg border px-4 py-3 text-sm shadow-card',
-        tone === 'error' ? 'border-danger/40 bg-danger-tint text-danger-dark' : 'border-emerald-200 bg-emerald-50 text-emerald-800',
+        tone === 'error' ? 'border-danger/40 bg-danger-tint text-danger-dark' : 'border-green-200 bg-green-50 text-green-800',
       )}
     >
       <div className="flex items-start gap-3">

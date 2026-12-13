@@ -51,7 +51,7 @@ Fitur yang SRS sebut **ditunda** (bukan celah): tahan transaksi, log aktivitas, 
 
 | Butir | versi-murni | versi-lanjutan | Status |
 | --- | --- | --- | --- |
-| Logo Brahamart | `Brahamart_keranjang-removebg-preview.png` di 9 halaman + login | **Baru diperbaiki**: PNG yang sama di `public/brand/`, kotak putih di sidebar dan panel login | Sesuai |
+| Logo Brahamart | `brand/logo-symbol@2x.png` di 9 halaman + login | **Baru diperbaiki**: PNG yang sama di `public/brand/`, kotak putih di sidebar dan panel login | Sesuai |
 | Nama merek | "Brahamart" konsisten | "Brahamart" | Sesuai |
 | Token warna | `#4F46E5`, `#312E81`, `#F59E0B`, `#22C55E`, `#EF4444`, `#3B82F6` | idem via `tailwind.config.js` | Sesuai |
 | Tipografi | Poppins (judul) + Inter (isi), ≥14 px | idem, `small` dipaksa 14 px | Sesuai |
@@ -111,6 +111,6 @@ Audit ulang terhadap SRS (bukan hanya membaca tabel di atas) menemukan lima seli
 | Larangan menonaktifkan akun sendiri hanya di antarmuka | Bisa dilewati lewat pemanggilan layanan | Guard `session.userId` di `saveUser` dan `toggleUser` | Kode + tombol nonaktif untuk akun sendiri |
 | Tech stack Bab 2.7: grafik tidak memakai library, PDF tidak memakai jsPDF | Dua baris rencana teknologi tidak terpenuhi | Recharts 3 untuk Dashboard & Laporan (chunk terpisah), jsPDF 4 untuk ekspor PDF | Chart SVG ter-render (`svg.recharts-surface`), berkas PDF nyata `%PDF-1.3` 1 halaman |
 
-Selisih yang **masih** ada dan disengaja: pada jalur bawaan (`localStorage`) RBAC dan atomisitas hanya di sisi klien (SRS 8.3), sedangkan lapisan Supabase yang menutupnya sudah ada dan teruji lokal (`supabase/`, 71 pemeriksaan) tetapi belum dipasang ke proyek sehingga belum dipakai aplikasi; foto produk hanya ada di versi-murni; tautan Figma belum dicantumkan; dan uji kompatibilitas baru dilakukan di Chrome. Status teknologi per baris ada di `docs/SRS …` Bab 8.7.
+Selisih yang **masih** ada dan disengaja: pada jalur bawaan (`localStorage`) RBAC dan atomisitas hanya di sisi klien (SRS 8.3), sedangkan lapisan Supabase yang menutupnya sudah ada dan teruji lokal (`supabase/`, 71 pemeriksaan) tetapi belum dipasang ke proyek sehingga belum dipakai aplikasi; foto produk hanya ada di versi-murni; tautan Figma sudah dicantumkan (SRS 1.8) dan spesifikasi brand kini punya dokumen sendiri (`docs/brand-guidelines.md`); dan uji kompatibilitas baru dilakukan di Chrome. Status teknologi per baris ada di `docs/SRS …` Bab 8.7.
 
 Hasil uji tambahan: 5.009 produk → pencarian 29–37 ms, simpan transaksi 86 ms, `DOMContentLoaded` 34 ms; font minimum 14 px di seluruh halaman; 0 error JS; void menghapus transaksi dari laporan dan mengembalikan stok (199 → 200).

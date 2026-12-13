@@ -1,10 +1,30 @@
 # Catatan Lanjutan (Handoff)
 
-Terakhir diperbarui: 18 November 2026, siang
+Terakhir diperbarui: 13 Desember 2026 (brand guidelines + normalisasi desain)
 Repo: https://github.com/FarrellJoe/project_sistem_kasir_minimarket_sederhana (branch `main`)
 Lokal: `D:\brahamart-kasir\brahamart-kasir`
 
 Dokumen ini untuk melanjutkan pekerjaan di sesi berikutnya tanpa membaca ulang seluruh percakapan.
+
+
+## Status 13 Desember 2026 — brand guidelines dan paritas desain
+
+| Area | Status |
+| --- | --- |
+| `brand/tokens.json` sebagai satu sumber warna/radius/tipe | Selesai |
+| Aset logo kanonik (`brand/logo-symbol@1x..3x`, `logo-lockup.png`) | Selesai, dipakai kedua varian |
+| Satu komponen logo (`.app-brand` / `BrandMark`) menggantikan 4 keluarga kelas lama | Selesai |
+| Radius dinormalisasi (106 deklarasi) | Selesai, 0 temuan |
+| 94 deklarasi hex liar dipetakan ke palet (38 nilai unik) | Selesai, 0 temuan |
+| Ukuran tipe selisih ≤1 px dinormalisasi (32 deklarasi) | Selesai |
+| `docs/brand-guidelines.md` + PDF | Selesai |
+| Skrip audit CSS/JSX + 53 test | Selesai, semua lulus |
+| Tahap Figma (token, komponen, halaman Brand Guidelines, prototipe) | Tertunda: menunggu plan Figma Education aktif |
+
+Catatan Figma: berkas `a5UcThzgsCSLuMSkZ0hxHA` punya 0 style, 0 komponen, dan 0 interaksi.
+MCP Figma sudah tersambung lewat OAuth (57 tool) tetapi menulis ke canvas butuh plan
+Professional/Education dengan Full seat. Rancangan dan rencana kerjanya ada di
+`docs/superpowers/specs/` dan `docs/superpowers/plans/`.
 
 ## 1. Status hari ini
 
@@ -79,7 +99,7 @@ Uji browser otomatis memakai CDP dengan skrip di `tools/uji/` (`cdp.mjs` driver 
 - **Kunci localStorage sama di kedua varian**: `kasir_users`, `kasir_session`, `kasir_products`, `kasir_categories`, `kasir_transactions`, `kasir_stock_movements`, `kasir_settings`, `kasir_activity`, `kasir_holds`, `kasir_shifts`.
 - **Titik ganti backend**: hanya `versi-lanjutan/src/lib/api.js` (semua fungsi `async`) dan `versi-murni/assets/js/product-store.js`.
 - **Token desain**: indigo `#4F46E5`, sidebar `#312E81`, amber `#F59E0B`, hijau `#22C55E`, merah `#EF4444`, biru `#3B82F6`; Poppins untuk judul, Inter untuk isi; teks isi minimal 14 px.
-- **Aset merek**: `versi-lanjutan/public/brand/brahamart-mark.png` (dipakai sidebar & login) harus tetap sama berkasnya dengan `versi-murni/assets/img/Brahamart_keranjang-removebg-preview.png`.
+- **Aset merek**: `brand/logo-symbol@1x/@2x/@3x.png` (dipakai sidebar & login) disalin ke `versi-murni/assets/img/` dan `versi-lanjutan/public/brand/`; berkas lama `brahamart-mark.png` dan `Brahamart_keranjang-removebg-preview.png` tidak dipakai UI lagi.
 - **Format nomor**: transaksi `TRX-YYYYMMDD-NNNN`, staf `KSR-0881` / `ADM-0101`.
 
 ## 7. Jebakan yang sudah ditemui (jangan diulang)

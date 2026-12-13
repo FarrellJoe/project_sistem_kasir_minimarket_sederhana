@@ -67,6 +67,9 @@ Money format: `Rp 15.500` (dot as thousands separator, no decimals). Date format
 - Berkas: <https://www.figma.com/design/a5UcThzgsCSLuMSkZ0hxHA/Sistem-Kasir-Minimarket-POS?node-id=51-1828&t=rGvct3xhOmWcE3gQ-1>
 - Isi: wireframe low-fidelity dan mockup high-fidelity untuk 11 layar (Login, Dashboard, Kasir, Dialog Pembayaran, Struk, Produk, Stok, Riwayat, Laporan, Pengguna, Pengaturan), frame desktop 1440 px dan tablet 1024 px, style warna/tipografi, serta komponen dasar (tombol, input, tabel, modal, kartu).
 - Ekspor gambar per layar ada di `docs/mockup/`, dipakai sebagai acuan paritas tampilan kedua varian.
+- Spesifikasi brand yang mengikat (logo, palet, tipografi, radius) ada di `docs/brand-guidelines.md`.
+  Palet di §2 dan radius di §4 dokumen ini mengikuti `brand/tokens.json`; selisih 8 hex dan 7 nilai
+  radius yang dulu dipakai di CSS sudah dipetakan di `docs/superpowers/specs/`.
 
 ## 7. Do's and Don'ts
 

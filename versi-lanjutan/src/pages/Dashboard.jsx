@@ -89,9 +89,9 @@ export default function Dashboard() {
     <div className="grid gap-4">
       <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard icon={TrendingUp} label="Penjualan hari ini" value={money(data.revenue)} hint={`Rata-rata ${money(data.average)} / struk`} tone="bg-primary-tint text-primary-hover" />
-        <StatCard icon={Receipt} label="Jumlah transaksi" value={number(data.transactionCount)} hint="Transaksi selesai hari ini" tone="bg-sky-50 text-info" />
+        <StatCard icon={Receipt} label="Jumlah transaksi" value={number(data.transactionCount)} hint="Transaksi selesai hari ini" tone="bg-blue-50 text-info" />
         <StatCard icon={ShoppingBag} label="Item terjual" value={number(data.items)} hint="Total kuantitas barang" tone="bg-amber-50 text-amber-600" />
-        <StatCard icon={Package} label="Laba kotor" value={money(data.profit)} hint={`PPN ${settings.data?.vatRate ?? 11}% sudah termasuk`} tone="bg-emerald-50 text-emerald-600" />
+        <StatCard icon={Package} label="Laba kotor" value={money(data.profit)} hint={`PPN ${settings.data?.vatRate ?? 11}% sudah termasuk`} tone="bg-green-50 text-green-600" />
       </section>
 
       <div className="grid gap-4 xl:grid-cols-[2fr_1fr]">

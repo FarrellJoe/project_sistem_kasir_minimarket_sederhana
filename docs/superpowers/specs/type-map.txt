@@ -1,0 +1,37 @@
+Normalisasi ukuran font versi-murni
+Aturan: hanya bila selisih <= 1 px; seri diputus semantik (di bawah 16 -> langkah kecil, 16+ -> langkah besar); 56 dan 78 px dikecualikan.
+
+assets/css/cashier.css: 17px -> 18px
+assets/css/cashier.css: 19px -> 18px
+assets/css/cashier.css: 17px -> 18px
+assets/css/cashier.css: 23px -> 24px
+assets/css/cashier.css: 17px -> 18px
+assets/css/cashier.css: 23px -> 24px
+assets/css/dashboard.css: 23px -> 24px
+assets/css/products.css: 23px -> 24px
+assets/css/products.css: 19px -> 18px
+assets/css/reports.css: 23px -> 24px
+assets/css/reports.css: 15px -> 14px
+assets/css/reports.css: 19px -> 18px
+assets/css/reports.css: 19px -> 18px
+assets/css/reports.css: 19px -> 18px
+assets/css/reports.css: 23px -> 24px
+assets/css/reports.css: 15px -> 14px
+assets/css/reports.css: 17px -> 18px
+assets/css/reports.css: 17px -> 18px
+assets/css/stock.css: 17px -> 18px
+assets/css/stock.css: 25px -> 24px
+assets/css/stock.css: 23px -> 24px
+assets/css/stock.css: 25px -> 24px
+assets/css/stock.css: 17px -> 18px
+assets/css/transactions.css: 23px -> 24px
+assets/css/transactions.css: 15px -> 14px
+assets/css/transactions.css: 15px -> 14px
+assets/css/transactions.css: 15px -> 14px
+assets/css/transactions.css: 17px -> 18px
+assets/css/transactions.css: 17px -> 18px
+assets/css/users.css: 23px -> 24px
+assets/css/users.css: 25px -> 24px
+assets/css/users.css: 19px -> 18px
+
+32 perubahan
