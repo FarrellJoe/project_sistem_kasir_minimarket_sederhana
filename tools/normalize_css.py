@@ -11,6 +11,7 @@ import re
 
 RADIUS_RE = re.compile(r"(border(?:-[a-z]+)?-radius\s*:\s*)([^;}]+)")
 HEX_RE = re.compile(r"#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{3})\b")
+FONT_SIZE_RE = re.compile(r"(font-size\s*:\s*)([\d.]+)px")
 PILL_MIN = 99
 
 
@@ -47,6 +48,46 @@ def _norm(value: str) -> str:
     if len(v) == 3:
         v = "".join(c * 2 for c in v)
     return "#" + v
+
+
+BODY_CEILING = 16  # di bawah ini teks dianggap isi, di atasnya judul
+
+
+def map_font_size(px: float, scale: list) -> int | None:
+    """Perbaiki hanya bila selisih <= 1 px.
+
+    Seri antara dua langkah diputus secara semantik: 15 px adalah teks isi (turun
+    ke 14), 17 px adalah judul (naik ke 18). Karena itu seri di bawah 16 -> langkah
+    kecil, di 16 ke atas -> langkah besar.
+    """
+    px = float(px)
+    if px in scale:
+        return int(px)
+    near = [s for s in scale if abs(s - px) <= 1]
+    if not near:
+        return None
+    if len(near) == 1:
+        return int(near[0])
+    return int(min(near) if px < BODY_CEILING else max(near))
+
+
+def normalize_font_size(root: str, scale: list, dry_run: bool = True) -> list[tuple]:
+    changes = []
+    for path in _css_files(root):
+        text = _read(path)
+
+        def repl(m):
+            px = float(m.group(2))
+            new = map_font_size(px, scale)
+            if new is None or new == px:
+                return m.group(0)
+            changes.append((os.path.relpath(path, root).replace("\\", "/"), f"{m.group(2)}px", f"{new}px"))
+            return m.group(1) + f"{new}px"
+
+        new_text = FONT_SIZE_RE.sub(repl, text)
+        if new_text != text and not dry_run:
+            _write(path, new_text)
+    return changes
 
 
 def map_color(hexv: str, mapping: dict) -> str:
@@ -111,14 +152,16 @@ def normalize_radius(root: str, allowed: dict, dry_run: bool = True) -> list[tup
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--mode", choices=["radius", "color"], required=True)
+    ap.add_argument("--mode", choices=["radius", "color", "type"], required=True)
     ap.add_argument("--root", required=True)
     ap.add_argument("--tokens", default="brand/tokens.json")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
     with open(args.tokens, encoding="utf-8") as fh:
         tokens = json.load(fh)
-    if args.mode == "color":
+    if args.mode == "type":
+        changes = normalize_font_size(args.root, sorted(tokens["type"].values()), dry_run=args.dry_run)
+    elif args.mode == "color":
         with open("brand/color-map.json", encoding="utf-8") as fh:
             mapping = {k.upper(): v for k, v in json.load(fh).items()}
         palette = {_norm(v) for v in tokens["color"].values()}

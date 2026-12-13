@@ -45,7 +45,7 @@
 .stock-empty { min-height: 200px; }
 .stock-adjust-layout { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(260px, .9fr); align-items: start; gap: 20px; }
 .stock-form-card, .stock-summary-card, .stock-confirm-card, .stock-result-card, .stock-product-card, .stock-history-card { padding: 22px; border: 1px solid var(--border); border-radius: 12px; background: #fff; box-shadow: var(--shadow-card); }
-.stock-form-card h2, .stock-summary-card h2, .stock-confirm-card h2, .stock-result-card h2, .stock-history-card h2 { margin: 0 0 18px; font-family: var(--font-heading); font-size: 17px; }
+.stock-form-card h2, .stock-summary-card h2, .stock-confirm-card h2, .stock-result-card h2, .stock-history-card h2 { margin: 0 0 18px; font-family: var(--font-heading); font-size: 18px; }
 .stock-form-field { display: grid; gap: 8px; margin-top: 20px; font-size: 14px; font-weight: 500; }
 .stock-form-field:first-of-type { margin-top: 0; }
 .stock-form-field input, .stock-form-field select { width: 100%; min-height: 46px; padding: 0 12px; border: 1px solid var(--border); border-radius: 8px; color: var(--text-primary); background: #fff; font: inherit; }
@@ -79,14 +79,14 @@
 .stock-form-actions .btn { min-height: 42px; }
 .stock-quantity-error { min-height: 16px; color: #C81E1E !important; }
 .stock-confirm-product { display: flex; align-items: center; gap: 14px; margin-bottom: 24px; }
-.stock-confirm-product .product-emoji { width: 56px; height: 56px; font-size: 25px; }
+.stock-confirm-product .product-emoji { width: 56px; height: 56px; font-size: 24px; }
 .stock-confirm-product h2 { margin: 0 0 4px; font-size: 18px; }
 .stock-confirm-product p { margin: 0; color: var(--text-secondary); font-size: 14px; }
 .stock-confirm-badge { margin-left: auto; padding: 8px 11px; border-radius: 9999px; color: var(--primary-600); background: var(--primary-50); font-size: 14px; white-space: nowrap; }
 .stock-confirm-badge--saved { color: #15803D; background: #F0FDF4; }
 .stock-confirm-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding: 22px; border-radius: 8px; background: #F8FAFC; }
 .stock-confirm-grid > div { display: grid; gap: 7px; }
-.stock-confirm-grid strong { font-family: var(--font-heading); font-size: 23px; font-variant-numeric: tabular-nums; }
+.stock-confirm-grid strong { font-family: var(--font-heading); font-size: 24px; font-variant-numeric: tabular-nums; }
 .stock-confirm-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin: 22px 0; }
 .stock-confirm-details span { color: var(--text-secondary); font-size: 14px; }
 .stock-confirm-details strong, .stock-confirm-details p { display: block; margin: 7px 0 0; font-size: 14px; }
@@ -110,8 +110,8 @@
 .stock-history-table .movement-kind small, .stock-history-table .movement-date small { color: var(--text-secondary); font-size: 14px; }
 .stock-card-summary { display: grid; grid-template-columns: minmax(0, 2fr) repeat(2, minmax(115px, .8fr)) auto; align-items: center; gap: 22px; margin-bottom: 22px; }
 .stock-card-product { display: flex; align-items: center; gap: 13px; }
-.stock-card-product .product-emoji { width: 52px; height: 52px; font-size: 25px; }
-.stock-card-product h2 { margin: 0 0 5px; font-family: var(--font-heading); font-size: 17px; }
+.stock-card-product .product-emoji { width: 52px; height: 52px; font-size: 24px; }
+.stock-card-product h2 { margin: 0 0 5px; font-family: var(--font-heading); font-size: 18px; }
 .stock-card-product p { margin: 0; color: var(--text-secondary); font-size: 14px; }
 .stock-card-metric { display: grid; gap: 7px; }
 .stock-card-metric strong { font-family: var(--font-heading); font-size: 21px; }

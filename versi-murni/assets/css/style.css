@@ -91,6 +91,7 @@
   /* Tipografi */
   --font-heading: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-body:    'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono:    ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   /* Bentuk dan bayangan */
   --radius-sm: 8px;
@@ -131,7 +132,7 @@ button, input { font: inherit; color: inherit; }
 }
 
 code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: 14px;
   background: var(--primary-50);
   padding: 1px 6px;

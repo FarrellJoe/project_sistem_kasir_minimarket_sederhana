@@ -100,7 +100,7 @@ def audit_css(root: str, tokens: dict) -> list[Finding]:
             if m.group(1) not in defined:
                 findings.append(Finding(path, _line_of(text, m.start()), "undefined-css-var", m.group(1)))
         for m in FONT_RE.finditer(text):
-            if "var(" not in m.group(1):
+            if "var(" not in m.group(1) and m.group(1).strip() not in {"inherit", "initial", "unset"}:
                 findings.append(Finding(path, _line_of(text, m.start()), "font-not-allowed", m.group(1).strip()[:60]))
     return findings
 

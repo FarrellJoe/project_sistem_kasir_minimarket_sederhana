@@ -41,6 +41,10 @@ class BrandsAuditCss(unittest.TestCase):
         d = tmpcss(".x{border-radius:inherit}\n.y{border-radius:0}\n")
         self.assertEqual([], [f for f in ba.audit_css(d, TOK) if f.kind == "radius-not-allowed"])
 
+    def test_allows_inherit_font(self):
+        d = tmpcss(".x{font-family:inherit}\n")
+        self.assertEqual([], [f for f in ba.audit_css(d, TOK) if f.kind == "font-not-allowed"])
+
     def test_flags_font_family_outside_tokens(self):
         d = tmpcss(".x{font-family:'Poppins',sans-serif}\n")
         self.assertIn("font-not-allowed", [f.kind for f in ba.audit_css(d, TOK)])

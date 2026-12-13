@@ -1,7 +1,7 @@
 .transaction-content { min-height: calc(100vh - 64px); }
 .transaction-page { color: var(--text-primary); }
 .transaction-page-heading { align-items: flex-start; }
-.transaction-page-heading h1 { font-family: var(--font-heading); font-size: 23px; line-height: 1.35; }
+.transaction-page-heading h1 { font-family: var(--font-heading); font-size: 24px; line-height: 1.35; }
 .transaction-page-heading p { max-width: 700px; margin-top: 5px; color: var(--text-secondary); font-size: 14px; line-height: 1.55; }
 .transaction-page-heading .product-heading-actions { align-items: center; }
 .transaction-role-note { display: inline-flex; min-height: 30px; align-items: center; padding: 0 10px; border-radius: 9999px; color: var(--primary-700); background: var(--primary-50); font-size: 14px; font-weight: 500; }
@@ -17,7 +17,7 @@
 .transaction-stat__body small { color: var(--text-secondary); font-size: 14px; }
 .transaction-filter-panel { margin-bottom: 18px; }
 .transaction-filter-panel .product-panel__heading { padding-bottom: 13px; }
-.transaction-filter-panel .product-panel__heading h2 { font-size: 15px; }
+.transaction-filter-panel .product-panel__heading h2 { font-size: 14px; }
 .transaction-filters { display: grid; grid-template-columns: minmax(210px, 1.6fr) repeat(3, minmax(135px, .9fr)); gap: 12px; padding: 0 18px 14px; }
 .transaction-field { display: grid; min-width: 0; align-content: start; gap: 6px; color: var(--text-secondary); font-size: 14px; font-weight: 500; }
 .transaction-field input, .transaction-field select, .transaction-field textarea { width: 100%; min-width: 0; border: 1px solid var(--border); border-radius: 8px; color: var(--text-primary); background: #fff; font: inherit; font-size: 14px; }
@@ -31,7 +31,7 @@
 .transaction-filter-actions .btn { min-height: 38px; padding: 0 15px; font-size: 14px; }
 .transaction-filter-actions .text-link { font-size: 14px; }
 .transaction-list-panel .product-panel__heading { min-height: 62px; }
-.transaction-list-panel .product-panel__heading h2 { font-size: 15px; }
+.transaction-list-panel .product-panel__heading h2 { font-size: 14px; }
 .transaction-sort { display: flex; align-items: center; gap: 8px; color: var(--text-secondary); font-size: 14px; }
 .transaction-sort select { height: 34px; padding: 0 9px; border: 1px solid var(--border); border-radius: 8px; color: var(--text-primary); background: #fff; font-size: 14px; }
 .transaction-table { min-width: 970px; }
@@ -65,7 +65,7 @@
 .transaction-detail-layout { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(260px, .75fr); align-items: start; gap: 16px; }
 .transaction-detail-main, .transaction-detail-aside { display: grid; align-content: start; gap: 15px; min-width: 0; }
 .transaction-detail-card { padding: 17px 18px; }
-.transaction-detail-card h2 { margin-bottom: 14px; font-family: var(--font-heading); font-size: 15px; }
+.transaction-detail-card h2 { margin-bottom: 14px; font-family: var(--font-heading); font-size: 14px; }
 .transaction-metadata { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 18px; }
 .transaction-metadata > div { display: grid; min-width: 0; gap: 4px; }
 .transaction-metadata dt { color: var(--text-secondary); font-size: 14px; }
@@ -129,9 +129,9 @@
 .receipt-size-control button { height: 29px; padding: 0 9px; border: 1px solid var(--border); border-radius: 8px; color: var(--text-primary); background: #fff; font-size: 14px; cursor: pointer; }
 .receipt-size-control button.is-active { border-color: var(--primary-600); color: var(--primary-700); background: var(--primary-50); }
 .transaction-receipt-preview { max-height: 54vh; overflow: auto; padding: 16px; border: 1px solid var(--border); border-radius: 8px; background: #F1F5F9; }
-.history-receipt-paper { width: 100%; max-width: 300px; margin: 0 auto; padding: 18px 16px; color: #1E293B; background: #fff; box-shadow: 0 2px 8px rgba(15,23,42,.12); font-family: "Courier New", monospace; font-size: 14px; line-height: 1.5; }
+.history-receipt-paper { width: 100%; max-width: 300px; margin: 0 auto; padding: 18px 16px; color: #1E293B; background: #fff; box-shadow: 0 2px 8px rgba(15,23,42,.12); font-family: var(--font-mono); font-size: 14px; line-height: 1.5; }
 .history-receipt-paper[data-size="58"] { max-width: 220px; padding: 14px 10px; font-size: 14px; }
-.history-receipt-paper h3 { margin: 0; font-family: Poppins, sans-serif; font-size: 17px; text-align: center; }
+.history-receipt-paper h3 { margin: 0; font-family: var(--font-heading); font-size: 18px; text-align: center; }
 .history-receipt-paper__copy { margin: 1px 0 10px; text-align: center; font-size: 14px; font-weight: 700; letter-spacing: .12em; }
 .receipt-meta-row { display: flex; justify-content: space-between; gap: 8px; }
 .receipt-divider { margin: 8px 0; border: 0; border-top: 1px dashed #64748B; }
@@ -156,7 +156,7 @@
   .transaction-stat__icon { width: 36px; height: 36px; }
   .transaction-stat__body { grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; flex: 1; }
   .transaction-stat__body span { grid-column: 1; }
-  .transaction-stat__body strong { grid-column: 2; grid-row: 1 / span 2; font-size: 17px; }
+  .transaction-stat__body strong { grid-column: 2; grid-row: 1 / span 2; font-size: 18px; }
   .transaction-stat__body small { grid-column: 1; }
   .transaction-filters { grid-template-columns: 1fr 1fr; gap: 9px; padding: 0 12px 12px; }
   .transaction-filters .transaction-field:first-child { grid-column: 1 / -1; }
