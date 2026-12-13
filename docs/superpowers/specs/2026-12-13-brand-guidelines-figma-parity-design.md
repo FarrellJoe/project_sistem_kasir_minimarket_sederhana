@@ -259,7 +259,7 @@ Normalisasi hanya menyentuh nilai yang tidak menggeser tata letak:
 
 1. Halaman `_Brand Guidelines`: grid logo, clear space, ukuran, palet, type scale, radius,
    do/don't, dengan instance komponen asli.
-2. Paint style untuk 35 nilai ramp + 14 alias, text style 9, effect style 1.
+2. Paint style untuk 35 nilai ramp + 22 alias, text style 9, effect style 1.
 3. Komponen logo (simbol, simbol-on-tile, lockup) + komponen UI §9.6; ganti seluruh layer
    logo lama dengan instance.
 4. Normalisasi: font asing → Poppins/Inter; radius → {8,12,9999}; frame → 1440; warna → ramp.
