@@ -37,6 +37,10 @@ class BrandsAuditCss(unittest.TestCase):
         d = tmpcss(":root{--a:1px}\n.x{margin:var(--b)}\n")
         self.assertIn("undefined-css-var", [f.kind for f in ba.audit_css(d, TOK)])
 
+    def test_allows_css_keywords(self):
+        d = tmpcss(".x{border-radius:inherit}\n.y{border-radius:0}\n")
+        self.assertEqual([], [f for f in ba.audit_css(d, TOK) if f.kind == "radius-not-allowed"])
+
     def test_flags_font_family_outside_tokens(self):
         d = tmpcss(".x{font-family:'Poppins',sans-serif}\n")
         self.assertIn("font-not-allowed", [f.kind for f in ba.audit_css(d, TOK)])

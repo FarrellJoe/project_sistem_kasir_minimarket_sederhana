@@ -135,7 +135,7 @@ code {
   font-size: 14px;
   background: var(--primary-50);
   padding: 1px 6px;
-  border-radius: 6px;
+  border-radius: 8px;
 }
 
 /* ---------- 3. Komponen: tombol ---------- */
@@ -170,7 +170,7 @@ code {
   height: 16px;
   border: 2px solid rgba(255, 255, 255, 0.4);
   border-top-color: #fff;
-  border-radius: 50%;
+  border-radius: 9999px;
   animation: spin 0.7s linear infinite;
 }
 .btn.is-loading .btn__spinner { display: inline-block; }
@@ -316,7 +316,7 @@ code {
   top: 0.55em;
   width: 8px;
   height: 8px;
-  border-radius: 50%;
+  border-radius: 9999px;
   background: var(--accent-500);
 }
 

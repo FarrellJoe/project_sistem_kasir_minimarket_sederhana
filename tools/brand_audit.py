@@ -91,7 +91,7 @@ def audit_css(root: str, tokens: dict) -> list[Finding]:
         for m in RADIUS_RE.finditer(text):
             for raw in re.split(r"[\s/]+", m.group(1).strip()):
                 raw = raw.strip()
-                if not raw or raw.startswith("var(") or raw in {"0", "0px"}:
+                if not raw or raw.startswith("var(") or raw in {"0", "0px", "inherit", "initial", "unset", "auto"}:
                     continue
                 px = re.match(r"^([\d.]+)px$", raw)
                 if not px or int(float(px.group(1))) not in radius_ok:

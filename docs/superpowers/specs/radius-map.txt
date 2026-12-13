@@ -1,0 +1,22 @@
+Pemetaan radius versi-murni
+Aturan: >=99px atau persen -> 9999px (pill); selain itu tetangga terdekat 8/12, seri -> 8.
+
+assets/css/cashier.css: 50% -> 9999px
+assets/css/cashier.css: 50% -> 9999px
+assets/css/cashier.css: 50% -> 9999px
+assets/css/cashier.css: 50% -> 9999px
+assets/css/dashboard.css: 50% -> 9999px
+assets/css/dashboard.css: 50% -> 9999px
+assets/css/products.css: 50% -> 9999px
+assets/css/reports.css: 50% -> 9999px
+assets/css/reports.css: 50% -> 9999px
+assets/css/reports.css: 50% -> 9999px
+assets/css/style.css: 50% -> 9999px
+assets/css/style.css: 50% -> 9999px
+assets/css/transactions.css: 50% -> 9999px
+assets/css/transactions.css: 50% -> 9999px
+assets/css/users.css: 50% -> 9999px
+assets/css/users.css: 50% -> 9999px
+assets/css/users.css: 50% -> 9999px
+
+17 perubahan

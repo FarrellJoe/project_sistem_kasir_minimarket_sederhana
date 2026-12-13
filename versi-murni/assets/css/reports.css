@@ -12,7 +12,7 @@
 .report-filter-panel { margin-bottom: 18px; padding: 18px 22px; }
 .report-filter-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 17px; }
 .report-period-tabs { display: inline-flex; flex-wrap: wrap; gap: 3px; padding: 4px; border-radius: 8px; background: var(--primary-50); }
-.report-period-tabs button { min-height: 33px; padding: 0 12px; border: 0; border-radius: 6px; color: var(--text-secondary); background: transparent; font-size: 14px; font-weight: 500; cursor: pointer; white-space: nowrap; }
+.report-period-tabs button { min-height: 33px; padding: 0 12px; border: 0; border-radius: 8px; color: var(--text-secondary); background: transparent; font-size: 14px; font-weight: 500; cursor: pointer; white-space: nowrap; }
 .report-period-tabs button:hover { color: var(--primary-700); }
 .report-period-tabs button.is-active { color: #fff; background: var(--primary-600); box-shadow: 0 2px 6px rgba(49,46,129,.2); }
 .report-range-trigger { display: inline-flex; min-height: 38px; align-items: center; gap: 9px; padding: 0 11px; border: 0; color: var(--text-primary); background: transparent; font-size: 14px; font-weight: 500; cursor: pointer; white-space: nowrap; }
@@ -30,7 +30,7 @@
 .report-filter-status svg { width: 15px; height: 15px; flex: none; fill: none; stroke: #16A34A; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
 .report-stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-bottom: 20px; }
-.report-stat { min-width: 0; padding: 16px; border: 1px solid var(--border); border-radius: 11px; background: #fff; box-shadow: var(--shadow-card); }
+.report-stat { min-width: 0; padding: 16px; border: 1px solid var(--border); border-radius: 12px; background: #fff; box-shadow: var(--shadow-card); }
 .report-stat span { display: block; color: var(--text-secondary); font-size: 14px; line-height: 1.4; }
 .report-stat strong { display: block; overflow: hidden; margin-top: 9px; font-size: clamp(17px, 1.7vw, 22px); line-height: 1.3; font-variant-numeric: tabular-nums; text-overflow: ellipsis; white-space: nowrap; }
 .report-stat small { display: block; margin-top: 7px; color: var(--primary-600); font-size: 14px; line-height: 1.45; white-space: normal; overflow-wrap: anywhere; }
@@ -40,13 +40,13 @@
 .report-stat--profit small { color: #15803D; }
 
 .report-analytics-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(300px, .9fr); align-items: stretch; gap: 16px; margin-bottom: 18px; }
-.report-card { min-width: 0; overflow: hidden; border: 1px solid var(--border); border-radius: 11px; background: #fff; box-shadow: var(--shadow-card); }
+.report-card { min-width: 0; overflow: hidden; border: 1px solid var(--border); border-radius: 12px; background: #fff; box-shadow: var(--shadow-card); }
 .report-card__heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 17px 19px 8px; }
 .report-card__heading h2 { font-family: var(--font-heading); font-size: 15px; font-weight: 600; }
 .report-card__heading p { margin-top: 4px; color: var(--text-secondary); font-size: 14px; }
 .report-chart-legend { display: flex; flex-wrap: wrap; gap: 14px; padding: 7px 20px 2px; color: var(--text-secondary); font-size: 14px; }
 .report-chart-legend span { display: inline-flex; align-items: center; gap: 6px; }
-.report-legend-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--primary-600); }
+.report-legend-dot { width: 9px; height: 9px; border-radius: 9999px; background: var(--primary-600); }
 .report-chart { min-height: 250px; padding: 3px 14px 0; }
 .report-chart svg { display: block; width: 100%; height: 240px; overflow: visible; }
 .report-chart__grid { stroke: #E8EDF5; stroke-width: 1; }
@@ -61,8 +61,8 @@
 .report-payment-total { padding: 11px 19px 9px; }
 .report-payment-total span { display: block; color: var(--text-secondary); font-size: 14px; }
 .report-payment-total strong { display: block; margin-top: 5px; font-size: 22px; line-height: 1.35; font-variant-numeric: tabular-nums; }
-.report-payment-bar { display: flex; height: 9px; gap: 2px; overflow: hidden; margin: 0 19px 12px; border-radius: 99px; background: #E2E8F0; }
-.report-payment-bar span { min-width: 2px; border-radius: 99px; }
+.report-payment-bar { display: flex; height: 9px; gap: 2px; overflow: hidden; margin: 0 19px 12px; border-radius: 9999px; background: #E2E8F0; }
+.report-payment-bar span { min-width: 2px; border-radius: 9999px; }
 .report-payment-bar .is-cash { background: #4F46E5; }
 .report-payment-bar .is-qris { background: #3B82F6; }
 .report-payment-bar .is-transfer { background: #F59E0B; }
@@ -71,7 +71,7 @@
 .report-payment-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 5px 12px; padding: 8px 0; font-size: 14px; }
 .report-payment-list li + li { border-top: 1px solid #F1F5F9; }
 .report-payment-name { display: inline-flex; min-width: 0; align-items: center; gap: 7px; font-weight: 600; }
-.report-payment-name i { width: 8px; height: 8px; flex: none; border-radius: 50%; background: #94A3B8; }
+.report-payment-name i { width: 8px; height: 8px; flex: none; border-radius: 9999px; background: #94A3B8; }
 .report-payment-name i.is-cash { background: #4F46E5; }
 .report-payment-name i.is-qris { background: #3B82F6; }
 .report-payment-name i.is-transfer { background: #F59E0B; }
@@ -90,7 +90,7 @@
 .report-product-search input:focus { border-color: var(--primary-600); outline: 3px solid rgba(79,70,229,.13); }
 .report-top-product { color: var(--primary-600); font-size: 14px; font-weight: 500; white-space: nowrap; }
 .report-product-sort { display: flex; align-items: center; justify-content: flex-end; gap: 7px; color: var(--text-secondary); font-size: 14px; white-space: nowrap; }
-.report-product-sort select { height: 36px; max-width: 175px; padding: 0 9px; border: 1px solid var(--border); border-radius: 7px; color: var(--text-primary); background: #fff; font-size: 14px; }
+.report-product-sort select { height: 36px; max-width: 175px; padding: 0 9px; border: 1px solid var(--border); border-radius: 8px; color: var(--text-primary); background: #fff; font-size: 14px; }
 .report-product-table-wrap { width: 100%; overflow-x: auto; }
 .report-product-table { width: 100%; min-width: 900px; border-collapse: collapse; font-size: 14px; }
 .report-product-table thead { color: var(--text-secondary); background: #F8FAFC; }
@@ -107,13 +107,13 @@
 .report-product-category { max-width: 140px; color: var(--text-secondary); line-height: 1.4; }
 .report-product-revenue { font-weight: 600; }
 .report-contribution { color: var(--text-secondary); }
-.report-stock-badge { display: inline-flex; min-height: 23px; align-items: center; padding: 0 8px; border-radius: 99px; color: #15803D; background: #EFFBF3; font-size: 14px; white-space: nowrap; }
+.report-stock-badge { display: inline-flex; min-height: 23px; align-items: center; padding: 0 8px; border-radius: 9999px; color: #15803D; background: #EFFBF3; font-size: 14px; white-space: nowrap; }
 .report-stock-badge--low { color: #A34100; background: #FFF8E7; }
 .report-stock-badge--out { color: #C81E1E; background: #FEF1F1; }
 .report-stock-badge--unknown { color: #475569; background: #F1F5F9; }
 .report-products-footer { display: flex; min-height: 55px; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 18px; border-top: 1px solid #EEF2F7; color: var(--text-secondary); font-size: 14px; }
 .report-pagination { display: flex; align-items: center; gap: 4px; }
-.report-pagination button { min-width: 31px; height: 31px; padding: 0 8px; border: 0; border-radius: 6px; color: var(--text-secondary); background: transparent; font-size: 14px; cursor: pointer; }
+.report-pagination button { min-width: 31px; height: 31px; padding: 0 8px; border: 0; border-radius: 8px; color: var(--text-secondary); background: transparent; font-size: 14px; cursor: pointer; }
 .report-pagination button:hover:not(:disabled), .report-pagination button.is-current { color: #fff; background: var(--primary-600); }
 .report-pagination button:disabled { color: #CBD5E1; cursor: not-allowed; }
 .report-no-products { padding: 30px 16px; color: var(--text-secondary); font-size: 14px; text-align: center; }
@@ -122,20 +122,20 @@
 .report-footer-note svg { width: 14px; height: 14px; flex: none; fill: none; stroke: #16A34A; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .report-footer-note strong { color: var(--text-primary); font-weight: 500; }
 .report-empty-panel { display: grid; min-height: 310px; align-content: center; justify-items: center; gap: 10px; margin-bottom: 15px; padding: 24px; text-align: center; }
-.report-empty-icon { display: grid; width: 64px; height: 64px; place-items: center; margin-bottom: 4px; border-radius: 50%; color: var(--primary-600); background: var(--primary-50); }
+.report-empty-icon { display: grid; width: 64px; height: 64px; place-items: center; margin-bottom: 4px; border-radius: 9999px; color: var(--primary-600); background: var(--primary-50); }
 .report-empty-icon svg { width: 29px; height: 29px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .report-empty-panel h2 { font-family: var(--font-heading); font-size: 19px; }
 .report-empty-panel p { max-width: 460px; color: var(--text-secondary); font-size: 14px; line-height: 1.55; }
 .report-empty-panel .btn { min-height: 39px; margin-top: 8px; padding: 0 18px; font-size: 14px; }
-.report-toast { position: fixed; z-index: 60; right: 24px; bottom: 24px; max-width: min(420px, calc(100vw - 32px)); padding: 12px 16px; border-radius: 9px; color: #fff; background: #166534; box-shadow: 0 10px 28px rgba(15,23,42,.18); font-size: 14px; }
+.report-toast { position: fixed; z-index: 60; right: 24px; bottom: 24px; max-width: min(420px, calc(100vw - 32px)); padding: 12px 16px; border-radius: 8px; color: #fff; background: #166534; box-shadow: 0 10px 28px rgba(15,23,42,.18); font-size: 14px; }
 .report-toast.is-error { background: #B91C1C; }
 
-.report-dialog { width: min(100% - 32px, 540px); max-width: none; max-height: min(90vh, 800px); overflow: auto; padding: 24px 26px; border: 1px solid var(--border); border-radius: 13px; color: var(--text-primary); background: #fff; box-shadow: 0 20px 60px rgba(15,23,42,.22); }
+.report-dialog { width: min(100% - 32px, 540px); max-width: none; max-height: min(90vh, 800px); overflow: auto; padding: 24px 26px; border: 1px solid var(--border); border-radius: 12px; color: var(--text-primary); background: #fff; box-shadow: 0 20px 60px rgba(15,23,42,.22); }
 .report-dialog::backdrop { background: rgba(15,23,42,.42); backdrop-filter: blur(2px); }
 .report-dialog-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
 .report-dialog-heading h2 { font-family: var(--font-heading); font-size: 19px; }
 .report-dialog-heading p { margin-top: 5px; color: var(--text-secondary); font-size: 14px; line-height: 1.5; }
-.report-dialog-close { display: grid; width: 30px; height: 30px; flex: none; place-items: center; margin: -4px -7px 0 0; border: 0; border-radius: 6px; color: var(--text-secondary); background: transparent; font-size: 23px; cursor: pointer; }
+.report-dialog-close { display: grid; width: 30px; height: 30px; flex: none; place-items: center; margin: -4px -7px 0 0; border: 0; border-radius: 8px; color: var(--text-secondary); background: transparent; font-size: 23px; cursor: pointer; }
 .report-dialog-close:hover { color: var(--text-primary); background: #F1F5F9; }
 .report-date-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
 .report-date-fields .report-field { color: var(--text-secondary); }

@@ -4,10 +4,10 @@
 .transaction-page-heading h1 { font-family: var(--font-heading); font-size: 23px; line-height: 1.35; }
 .transaction-page-heading p { max-width: 700px; margin-top: 5px; color: var(--text-secondary); font-size: 14px; line-height: 1.55; }
 .transaction-page-heading .product-heading-actions { align-items: center; }
-.transaction-role-note { display: inline-flex; min-height: 30px; align-items: center; padding: 0 10px; border-radius: 99px; color: var(--primary-700); background: var(--primary-50); font-size: 14px; font-weight: 500; }
+.transaction-role-note { display: inline-flex; min-height: 30px; align-items: center; padding: 0 10px; border-radius: 9999px; color: var(--primary-700); background: var(--primary-50); font-size: 14px; font-weight: 500; }
 .transaction-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 20px; }
-.transaction-stat { display: flex; min-width: 0; align-items: flex-start; gap: 12px; padding: 16px; border: 1px solid var(--border); border-radius: 11px; background: #fff; box-shadow: var(--shadow-card); }
-.transaction-stat__icon { display: grid; width: 40px; height: 40px; flex: none; place-items: center; border-radius: 10px; color: var(--primary-600); background: var(--primary-50); }
+.transaction-stat { display: flex; min-width: 0; align-items: flex-start; gap: 12px; padding: 16px; border: 1px solid var(--border); border-radius: 12px; background: #fff; box-shadow: var(--shadow-card); }
+.transaction-stat__icon { display: grid; width: 40px; height: 40px; flex: none; place-items: center; border-radius: 8px; color: var(--primary-600); background: var(--primary-50); }
 .transaction-stat__icon svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .transaction-stat--amount .transaction-stat__icon { color: #15803D; background: #EFFBF3; }
 .transaction-stat--void .transaction-stat__icon { color: #C81E1E; background: #FEF1F1; }
@@ -33,7 +33,7 @@
 .transaction-list-panel .product-panel__heading { min-height: 62px; }
 .transaction-list-panel .product-panel__heading h2 { font-size: 15px; }
 .transaction-sort { display: flex; align-items: center; gap: 8px; color: var(--text-secondary); font-size: 14px; }
-.transaction-sort select { height: 34px; padding: 0 9px; border: 1px solid var(--border); border-radius: 7px; color: var(--text-primary); background: #fff; font-size: 14px; }
+.transaction-sort select { height: 34px; padding: 0 9px; border: 1px solid var(--border); border-radius: 8px; color: var(--text-primary); background: #fff; font-size: 14px; }
 .transaction-table { min-width: 970px; }
 .transaction-table td { height: 66px; }
 .transaction-id-cell { display: grid; gap: 4px; white-space: nowrap; }
@@ -45,14 +45,14 @@
 .transaction-cashier-cell small { color: var(--text-secondary); font-size: 14px; }
 .transaction-payment-cell { white-space: nowrap; }
 .transaction-amount-cell { font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.transaction-status { display: inline-flex; min-height: 25px; align-items: center; gap: 5px; padding: 0 9px; border-radius: 99px; color: #15803D; background: #EFFBF3; font-size: 14px; font-weight: 500; white-space: nowrap; }
-.transaction-status::before { width: 6px; height: 6px; border-radius: 50%; background: currentColor; content: ''; }
+.transaction-status { display: inline-flex; min-height: 25px; align-items: center; gap: 5px; padding: 0 9px; border-radius: 9999px; color: #15803D; background: #EFFBF3; font-size: 14px; font-weight: 500; white-space: nowrap; }
+.transaction-status::before { width: 6px; height: 6px; border-radius: 9999px; background: currentColor; content: ''; }
 .transaction-status--void { color: #B91C1C; background: #FEF1F1; }
 .transaction-row-action { padding: 5px 0; border: 0; color: var(--primary-600); background: transparent; font-size: 14px; font-weight: 500; cursor: pointer; white-space: nowrap; }
 .transaction-row-action:hover { text-decoration: underline; }
 .transaction-pagination-note { color: var(--text-secondary); }
 .transaction-empty { min-height: 245px; }
-.transaction-empty__icon { display: grid; width: 50px; height: 50px; place-items: center; margin-bottom: 5px; border-radius: 50%; color: var(--primary-600); background: var(--primary-50); }
+.transaction-empty__icon { display: grid; width: 50px; height: 50px; place-items: center; margin-bottom: 5px; border-radius: 9999px; color: var(--primary-600); background: var(--primary-50); }
 .transaction-empty__icon svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 
 .transaction-detail-heading { margin-bottom: 18px; }
@@ -104,7 +104,7 @@
 .transaction-admin-actions small { color: var(--text-secondary); font-size: 14px; line-height: 1.5; }
 .transaction-error { padding: 10px 12px; border-radius: 8px; color: var(--danger-700); background: var(--danger-50); font-size: 14px; line-height: 1.5; }
 
-.transaction-dialog { width: min(100% - 32px, 500px); max-width: none; max-height: min(90vh, 760px); overflow: auto; padding: 23px; border: 1px solid var(--border); border-radius: 13px; color: var(--text-primary); background: #fff; box-shadow: 0 20px 60px rgba(15,23,42,.22); }
+.transaction-dialog { width: min(100% - 32px, 500px); max-width: none; max-height: min(90vh, 760px); overflow: auto; padding: 23px; border: 1px solid var(--border); border-radius: 12px; color: var(--text-primary); background: #fff; box-shadow: 0 20px 60px rgba(15,23,42,.22); }
 .transaction-dialog::backdrop { background: rgba(15,23,42,.48); backdrop-filter: blur(2px); }
 .transaction-dialog h2 { margin-bottom: 7px; font-family: var(--font-heading); font-size: 18px; }
 .transaction-dialog > form > p, .transaction-dialog form > p { margin-bottom: 15px; color: var(--text-secondary); font-size: 14px; line-height: 1.55; }
@@ -126,7 +126,7 @@
 .transaction-receipt-dialog__header h2 { margin: 0; }
 .transaction-receipt-dialog__header .btn { min-height: 34px; padding: 0 10px; font-size: 14px; }
 .receipt-size-control { display: flex; align-items: center; justify-content: flex-end; gap: 7px; margin: 14px 0; color: var(--text-secondary); font-size: 14px; }
-.receipt-size-control button { height: 29px; padding: 0 9px; border: 1px solid var(--border); border-radius: 6px; color: var(--text-primary); background: #fff; font-size: 14px; cursor: pointer; }
+.receipt-size-control button { height: 29px; padding: 0 9px; border: 1px solid var(--border); border-radius: 8px; color: var(--text-primary); background: #fff; font-size: 14px; cursor: pointer; }
 .receipt-size-control button.is-active { border-color: var(--primary-600); color: var(--primary-700); background: var(--primary-50); }
 .transaction-receipt-preview { max-height: 54vh; overflow: auto; padding: 16px; border: 1px solid var(--border); border-radius: 8px; background: #F1F5F9; }
 .history-receipt-paper { width: 100%; max-width: 300px; margin: 0 auto; padding: 18px 16px; color: #111827; background: #fff; box-shadow: 0 2px 8px rgba(15,23,42,.12); font-family: "Courier New", monospace; font-size: 14px; line-height: 1.5; }
