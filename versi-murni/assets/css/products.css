@@ -22,7 +22,7 @@
   gap: 12px;
   padding: 0 12px;
   border-radius: 8px;
-  color: #D7D8F4;
+  color: #C7D2FE;
   font-size: 14px;
   text-decoration: none;
 }
@@ -35,7 +35,7 @@
 .products-profile__info { display: grid; min-width: 0; gap: 1px; }
 .products-profile__info strong { overflow: hidden; font-size: 14px; text-overflow: ellipsis; white-space: nowrap; }
 .products-profile__info span { color: var(--on-dark-muted); font-size: 14px; }
-.products-profile__logout { display: grid; width: 30px; height: 30px; flex: none; place-items: center; margin-left: auto; border: 0; border-radius: 8px; color: #D7D8F4; background: transparent; cursor: pointer; }
+.products-profile__logout { display: grid; width: 30px; height: 30px; flex: none; place-items: center; margin-left: auto; border: 0; border-radius: 8px; color: #C7D2FE; background: transparent; cursor: pointer; }
 .products-profile__logout:hover { color: #fff; background: rgba(255,255,255,.12); }
 .products-profile__logout svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .products-main { min-height: 100vh; margin-left: 240px; }
@@ -74,8 +74,8 @@
 .product-table { width: 100%; min-width: 930px; border-collapse: collapse; font-size: 14px; }
 .product-table thead { color: var(--text-secondary); background: #F8FAFC; }
 .product-table th { height: 42px; padding: 0 12px; font-size: 14px; font-weight: 500; text-align: left; white-space: nowrap; }
-.product-table td { min-height: 60px; padding: 10px 12px; border-top: 1px solid #EEF2F7; vertical-align: middle; }
-.product-table tbody tr:hover { background: #FAFBFF; }
+.product-table td { min-height: 60px; padding: 10px 12px; border-top: 1px solid #F1F5F9; vertical-align: middle; }
+.product-table tbody tr:hover { background: #F8FAFC; }
 .product-table th:first-child, .product-table td:first-child { padding-left: 18px; }
 .product-table .product-code { color: var(--text-secondary); white-space: nowrap; }
 .product-table .product-price, .product-table .product-stock { white-space: nowrap; font-variant-numeric: tabular-nums; }
@@ -84,19 +84,19 @@
 .product-name-cell > span:last-child { display: grid; gap: 3px; }
 .product-name-cell strong { max-width: 210px; font-size: 14px; font-weight: 600; }
 .product-name-cell small { color: var(--text-secondary); font-size: 14px; }
-.product-emoji { display: grid; width: 38px; height: 38px; flex: none; place-items: center; border: 1px solid #E8EDF2; border-radius: 8px; background: #F1F5F9; font-size: 20px; }
+.product-emoji { display: grid; width: 38px; height: 38px; flex: none; place-items: center; border: 1px solid #F1F5F9; border-radius: 8px; background: #F1F5F9; font-size: 20px; }
 .product-emoji img, .product-detail-emoji img { width: 100%; height: 100%; border-radius: inherit; object-fit: cover; }
 .stock-badge, .product-status { display: inline-flex; min-height: 26px; align-items: center; padding: 0 10px; border-radius: 9999px; font-size: 14px; font-weight: 500; white-space: nowrap; }
-.stock-badge--safe, .product-status--active { color: #15803D; background: #EFFBF3; }
-.stock-badge--low { color: #A34100; background: #FFF8E7; }
-.stock-badge--out, .product-status--inactive { color: #C81E1E; background: #FEF1F1; }
+.stock-badge--safe, .product-status--active { color: #15803D; background: #F0FDF4; }
+.stock-badge--low { color: #A34100; background: #FFFBEB; }
+.stock-badge--out, .product-status--inactive { color: #C81E1E; background: #FEF2F2; }
 .product-row-actions { display: flex; align-items: center; gap: 9px; white-space: nowrap; }
 .product-row-actions button, .text-link { padding: 3px 0; border: 0; color: var(--primary-600); background: transparent; font-size: 14px; cursor: pointer; }
 .product-row-actions button:hover, .text-link:hover { text-decoration: underline; }
 .product-row-actions .text-danger { color: var(--danger-700); }
 .product-row-actions .text-muted { color: var(--text-secondary); }
 .text-link.text-danger { color: var(--danger-700); }
-.product-pagination { display: flex; min-height: 58px; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 16px; border-top: 1px solid #EEF2F7; color: var(--text-secondary); font-size: 14px; }
+.product-pagination { display: flex; min-height: 58px; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 16px; border-top: 1px solid #F1F5F9; color: var(--text-secondary); font-size: 14px; }
 .pagination-controls { display: flex; align-items: center; gap: 5px; }
 .pagination-controls button { min-width: 32px; height: 34px; padding: 0 9px; border: 1px solid var(--border); border-radius: 8px; background: #fff; font-size: 14px; cursor: pointer; }
 .pagination-controls button:hover:not(:disabled), .pagination-controls button.is-current { border-color: var(--primary-600); color: #fff; background: var(--primary-600); }
@@ -119,7 +119,7 @@
 .product-field select { color: var(--text-primary); }
 .product-field .field-error { color: var(--danger-700); font-size: 14px; font-weight: 400; }
 .form-alert { margin: 0 0 14px; padding: 11px 12px; border-radius: 8px; color: var(--danger-700); background: var(--danger-50); font-size: 14px; }
-.form-warning { margin-top: 13px; padding: 10px 12px; border-radius: 8px; color: #A34100; background: #FFF9E8; font-size: 14px; }
+.form-warning { margin-top: 13px; padding: 10px 12px; border-radius: 8px; color: #A34100; background: #FFFBEB; font-size: 14px; }
 .product-form-footer { display: flex; justify-content: space-between; gap: 12px; }
 .product-form-aside .product-card p { margin-top: 9px; color: var(--text-secondary); font-size: 14px; line-height: 1.55; }
 .product-form-aside ol { display: grid; gap: 12px; padding-left: 18px; color: var(--text-secondary); font-size: 14px; }
@@ -158,7 +158,7 @@
 .products-dialog .dialog-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
 .products-dialog .dialog-actions .btn { min-width: 110px; height: 40px; padding: 0 14px; font-size: 14px; }
 .products-dialog .btn--danger { color: #fff; background: #B91C1C; }
-.products-dialog .btn--danger:hover { background: #991B1B; }
+.products-dialog .btn--danger:hover { background: #B91C1C; }
 .products-toast { position: fixed; z-index: 50; right: 24px; bottom: 24px; max-width: min(420px, calc(100vw - 32px)); padding: 12px 16px; border-radius: 8px; color: #fff; background: #166534; box-shadow: 0 10px 28px rgba(15,23,42,.18); font-size: 14px; }
 .products-toast.is-error { background: #B91C1C; }
 .products-backdrop { display: none; }

@@ -241,7 +241,7 @@ code {
   font-size: 14px;
   color: var(--danger-700);
   background: var(--danger-50);
-  border: 1px solid #FECACA;
+  border: 1px solid #FEE2E2;
   border-radius: var(--radius-sm);
 }
 

@@ -10,7 +10,12 @@ import os
 import re
 
 RADIUS_RE = re.compile(r"(border(?:-[a-z]+)?-radius\s*:\s*)([^;}]+)")
+HEX_RE = re.compile(r"#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{3})\b")
 PILL_MIN = 99
+
+
+class UnmappedColor(Exception):
+    """Warna liar yang belum punya pemetaan: harus diputuskan manusia."""
 
 
 def _read(path: str) -> str:
@@ -35,6 +40,40 @@ def map_radius(px, allowed: dict) -> int:
     if d_small <= d_medium:
         return small
     return medium
+
+
+def _norm(value: str) -> str:
+    v = value.strip().lstrip("#").upper()
+    if len(v) == 3:
+        v = "".join(c * 2 for c in v)
+    return "#" + v
+
+
+def map_color(hexv: str, mapping: dict) -> str:
+    key = _norm(hexv)
+    if key not in mapping:
+        raise UnmappedColor(hexv)
+    return mapping[key].upper()
+
+
+def normalize_color(root: str, mapping: dict, palette: set, dry_run: bool = True) -> list[tuple]:
+    changes = []
+    for path in _css_files(root):
+        text = _read(path)
+
+        def repl(m):
+            key = _norm(m.group(0))
+            if key in palette:
+                return m.group(0)
+            if key not in mapping:
+                raise UnmappedColor(m.group(0))
+            changes.append((os.path.relpath(path, root).replace("\\", "/"), m.group(0), mapping[key].upper()))
+            return mapping[key].upper()
+
+        new_text = HEX_RE.sub(repl, text)
+        if new_text != text and not dry_run:
+            _write(path, new_text)
+    return changes
 
 
 def _css_files(root: str) -> list[str]:
@@ -72,14 +111,21 @@ def normalize_radius(root: str, allowed: dict, dry_run: bool = True) -> list[tup
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--mode", choices=["radius"], required=True)
+    ap.add_argument("--mode", choices=["radius", "color"], required=True)
     ap.add_argument("--root", required=True)
     ap.add_argument("--tokens", default="brand/tokens.json")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
     with open(args.tokens, encoding="utf-8") as fh:
         tokens = json.load(fh)
-    changes = normalize_radius(args.root, tokens["radius"], dry_run=args.dry_run)
+    if args.mode == "color":
+        with open("brand/color-map.json", encoding="utf-8") as fh:
+            mapping = {k.upper(): v for k, v in json.load(fh).items()}
+        palette = {_norm(v) for v in tokens["color"].values()}
+        palette |= {_norm(v) for v in tokens["semantic"].values() if v.startswith("#")}
+        changes = normalize_color(args.root, mapping, palette, dry_run=args.dry_run)
+    else:
+        changes = normalize_radius(args.root, tokens["radius"], dry_run=args.dry_run)
     for path, old, new in changes:
         print(f"{path}: {old} -> {new}")
     print(f"\n{len(changes)} perubahan")
