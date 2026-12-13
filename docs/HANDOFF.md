@@ -26,6 +26,15 @@ MCP Figma sudah tersambung lewat OAuth (57 tool) tetapi menulis ke canvas butuh 
 Professional/Education dengan Full seat. Rancangan dan rencana kerjanya ada di
 `docs/superpowers/specs/` dan `docs/superpowers/plans/`.
 
+
+## SRS v1.9 (13 Desember 2026)
+
+Struktur SRS diurutkan ulang: Bab 2 fungsi sistem, Bab 3 UML, Bab 4 model data, Bab 5 non-fungsional,
+Bab 6 arsitektur, Bab 7 catatan implementasi, Bab 8 lampiran, Bab 9 antarmuka, Bab 10 brand guidelines,
+Bab 11 style guide. Tiga placeholder diagram dihapus; seluruh diagram kini SVG nyata di `docs/diagrams/`
+(`python3 tools/gen_diagrams.py`). PDF 32 halaman dibangun `python3 tools/gen_srs_pdf.py`; versi v1.6-v1.8
+dibiarkan sebagai riwayat.
+
 ## 1. Status hari ini
 
 | Area | Status |
