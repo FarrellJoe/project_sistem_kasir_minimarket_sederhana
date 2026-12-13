@@ -2,6 +2,31 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --surface: #FFFFFF;
+  --surface-page: #F8FAFC;
+  --surface-muted: #F1F5F9;
+  --border: #E2E8F0;
+  --text-primary: #1E293B;
+  --text-secondary: #64748B;
+  --text-on-dark: #C7D2FE;
+  --primary: #4F46E5;
+  --primary-hover: #4338CA;
+  --sidebar: #312E81;
+  --success: #22C55E;
+  --success-text: #15803D;
+  --success-bg: #F0FDF4;
+  --warning: #F59E0B;
+  --warning-text: #A34100;
+  --warning-bg: #FFFBEB;
+  --danger: #EF4444;
+  --danger-text: #B91C1C;
+  --danger-bg: #FEF2F2;
+  --info: #3B82F6;
+  --info-text: #1E40AF;
+  --info-bg: #EFF6FF;
+}
+
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;

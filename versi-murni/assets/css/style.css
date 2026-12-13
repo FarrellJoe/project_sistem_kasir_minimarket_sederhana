@@ -6,23 +6,87 @@
 
 /* ---------- 1. Design tokens ---------- */
 :root {
-  /* Warna */
-  --primary-600: #4F46E5;
-  --primary-700: #4338CA;
-  --primary-50:  #EEF2FF;
-  --sidebar-bg:  #312E81;
-  --accent-500:  #F59E0B;
-  --success-500: #22C55E;
-  --danger-500:  #EF4444;
-  --danger-700:  #B91C1C;  /* teks error: lebih gelap agar kontras >= 4.5:1 */
-  --danger-50:   #FEF2F2;
-  --info-500:    #3B82F6;
-  --bg-page:     #F8FAFC;
-  --bg-surface:  #FFFFFF;
-  --border:      #E2E8F0;
-  --text-primary:   #1E293B;
-  --text-secondary: #64748B;
-  --on-dark-muted:  #C7D2FE;  /* teks sekunder di atas sidebar gelap */
+  /* === ramp kanonik (brand/tokens.json) === */
+  /* slate */
+  --slate-50: #F8FAFC;
+  --slate-100: #F1F5F9;
+  --slate-200: #E2E8F0;
+  --slate-300: #CBD5E1;
+  --slate-400: #94A3B8;
+  --slate-500: #64748B;
+  --slate-600: #475569;
+  --slate-700: #334155;
+  --slate-800: #1E293B;
+  /* indigo */
+  --indigo-50: #EEF2FF;
+  --indigo-100: #E0E7FF;
+  --indigo-200: #C7D2FE;
+  --indigo-300: #A5B4FC;
+  --indigo-500: #4F46E5;
+  --indigo-600: #4338CA;
+  --indigo-700: #3730A3;
+  --indigo-800: #312E81;
+  /* green */
+  --green-50: #F0FDF4;
+  --green-100: #DCFCE7;
+  --green-500: #22C55E;
+  --green-700: #15803D;
+  --green-800: #166534;
+  /* amber */
+  --amber-50: #FFFBEB;
+  --amber-100: #FEF3C7;
+  --amber-500: #F59E0B;
+  --amber-800: #A34100;
+  /* red */
+  --red-50: #FEF2F2;
+  --red-100: #FEE2E2;
+  --red-500: #EF4444;
+  --red-700: #B91C1C;
+  --red-800: #C81E1E;
+  /* blue */
+  --blue-50: #EFF6FF;
+  --blue-100: #DBEAFE;
+  --blue-500: #3B82F6;
+  --blue-700: #1E40AF;
+
+  /* === alias semantik === */
+  --surface: #FFFFFF;
+  --surface-page: var(--slate-50);
+  --surface-muted: var(--slate-100);
+  --border: var(--slate-200);
+  --text-primary: var(--slate-800);
+  --text-secondary: var(--slate-500);
+  --text-on-dark: var(--indigo-200);
+  --primary: var(--indigo-500);
+  --primary-hover: var(--indigo-600);
+  --sidebar: var(--indigo-800);
+  --success: var(--green-500);
+  --success-text: var(--green-700);
+  --success-bg: var(--green-50);
+  --warning: var(--amber-500);
+  --warning-text: var(--amber-800);
+  --warning-bg: var(--amber-50);
+  --danger: var(--red-500);
+  --danger-text: var(--red-700);
+  --danger-bg: var(--red-50);
+  --info: var(--blue-500);
+  --info-text: var(--blue-700);
+  --info-bg: var(--blue-50);
+
+  /* === alias lama (dipertahankan agar CSS lain tidak putus) === */
+  --primary-600: var(--indigo-500);
+  --primary-700: var(--indigo-600);
+  --primary-50: var(--indigo-50);
+  --sidebar-bg: var(--indigo-800);
+  --accent-500: var(--amber-500);
+  --success-500: var(--green-500);
+  --danger-500: var(--red-500);
+  --danger-700: var(--red-700);
+  --danger-50: var(--red-50);
+  --info-500: var(--blue-500);
+  --bg-page: var(--slate-50);
+  --bg-surface: var(--surface);
+  --on-dark-muted: var(--indigo-200);
 
   /* Tipografi */
   --font-heading: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -31,6 +95,7 @@
   /* Bentuk dan bayangan */
   --radius-sm: 8px;
   --radius-md: 12px;
+  --radius-full: 9999px;
   --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.08);
 }
 
