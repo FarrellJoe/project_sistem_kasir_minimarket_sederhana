@@ -7,7 +7,7 @@ import { Database, Save } from 'lucide-react';
 import { getSettings, listCategories, listProducts, listTransactions, listUsers, saveSettings } from '../lib/api';
 import { downloadFile, toCSV } from '../lib/format';
 import { useSessionStore } from '../stores';
-import { Button, Card, CardHeader, Field, Input, Select, Textarea, Toast } from '../components/ui';
+import { Button, Card, CardHeader, Field, Input, Select, Textarea, Toast, initialDataStatus } from '../components/ui';
 
 const schema = z.object({
   storeName: z.string().trim().min(1, 'Nama toko wajib diisi.'),
@@ -77,6 +77,9 @@ export default function Pengaturan() {
     const next = methods.includes(method) ? methods.filter((item) => item !== method) : [...methods, method];
     setValue('paymentMethods', next, { shouldValidate: true });
   };
+
+  const dataStatus = initialDataStatus('pengaturan', [settingsQuery]);
+  if (dataStatus) return dataStatus;
 
   return (
     <div className="grid gap-4 xl:grid-cols-[1.4fr_1fr]">

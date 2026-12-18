@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Download, FileText } from 'lucide-react';
 import { buildReport, getSettings, listCategories, listProducts, listTransactions, listUsers } from '../lib/api';
 import { dayKey, downloadFile, money, number, toCSV, todayKey } from '../lib/format';
-import { Badge, Button, Card, CardHeader, EmptyState, Field, Input, Select } from '../components/ui';
+import { Badge, Button, Card, CardHeader, EmptyState, Field, Input, Select, initialDataStatus } from '../components/ui';
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 
 const periods = [
@@ -157,6 +157,9 @@ export default function Laporan() {
       setPdfBusy(false);
     }
   };
+
+  const dataStatus = initialDataStatus('laporan', [transactionsQuery, usersQuery, categoriesQuery, productsQuery, settingsQuery]);
+  if (dataStatus) return dataStatus;
 
   return (
     <div className="grid gap-4">

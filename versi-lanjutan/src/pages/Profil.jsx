@@ -7,7 +7,7 @@ import { Camera, KeyRound, ShieldCheck, Trash2 } from 'lucide-react';
 import { changePassword, getMyProfile, updateProfile } from '../lib/api';
 import { dateTime, initials } from '../lib/format';
 import { useSessionStore } from '../stores';
-import { Badge, Button, Card, CardHeader, Field, Input, Toast } from '../components/ui';
+import { Badge, Button, Card, CardHeader, Field, Input, Toast, initialDataStatus } from '../components/ui';
 
 /* Validasi kontak sama dengan versi-murni: email ATAU nomor telepon. */
 const isContact = (value) => (value.includes('@')
@@ -140,6 +140,9 @@ export default function Profil() {
   };
 
   const user = profileQuery.data;
+
+  const dataStatus = initialDataStatus('profil', [profileQuery]);
+  if (dataStatus) return dataStatus;
 
   return (
     <div className="grid gap-4">

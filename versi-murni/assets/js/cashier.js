@@ -178,7 +178,9 @@
     element('total-value').textContent = formatMoney(total);
     element('exact-cash-btn').querySelector('span').textContent = formatMoney(total);
     element('change-value').textContent = formatMoney(Math.max(0, received - total));
-    element('cash-error').hidden = true;
+    const shortage = paymentMethod === 'Tunai' && received > 0 && received < total;
+    element('cash-error').hidden = !shortage;
+    if (shortage) element('cash-error').textContent = 'Kurang bayar ' + formatMoney(total - received);
     element('pay-btn').disabled = cart.size === 0;
     renderPaymentDialog();
   }
@@ -863,7 +865,7 @@
       if (event.key === 'F8') {
         event.preventDefault();
         element('cash-received-dialog').focus();
-      } else if (event.key === 'Enter') {
+      } else if (event.key === 'Enter' && event.target.tagName !== 'BUTTON' && !event.repeat) {
         event.preventDefault();
         completePayment();
       }

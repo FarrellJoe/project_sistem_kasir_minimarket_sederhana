@@ -9,7 +9,7 @@ import {
 } from '../lib/api';
 import { money, stockStatus } from '../lib/format';
 import { useSessionStore } from '../stores';
-import { Badge, Button, Card, CardHeader, Dialog, EmptyState, Field, Input, Pagination, Select, Toast } from '../components/ui';
+import { Badge, Button, Card, CardHeader, Dialog, EmptyState, Field, Input, Pagination, Select, Toast, initialDataStatus } from '../components/ui';
 
 const productSchema = z.object({
   code: z.string().trim().min(1, 'Kode barang wajib diisi.'),
@@ -168,6 +168,9 @@ export default function Produk() {
   const submit = (values) => {
     saveMutation.mutate({ ...values, id: editing?.id, isActive: editing ? editing.isActive : true, emoji: editing?.emoji || '📦' });
   };
+
+  const dataStatus = initialDataStatus('produk', [productsQuery, categoriesQuery]);
+  if (dataStatus) return dataStatus;
 
   return (
     <div className="grid gap-4">

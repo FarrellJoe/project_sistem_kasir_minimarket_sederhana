@@ -7,7 +7,7 @@ import { PackageMinus, PackagePlus, Search, Warehouse } from 'lucide-react';
 import { adjustStock, listProducts, listStockMovements } from '../lib/api';
 import { dateTime, stockStatus } from '../lib/format';
 import { useSessionStore } from '../stores';
-import { Badge, Button, Card, CardHeader, Dialog, EmptyState, Field, Input, Select, Textarea, Toast } from '../components/ui';
+import { Badge, Button, Card, CardHeader, Dialog, EmptyState, Field, Input, Select, Textarea, Toast, initialDataStatus } from '../components/ui';
 
 const adjustSchema = z.object({
   action: z.enum(['add', 'reduce', 'correction']),
@@ -86,6 +86,9 @@ export default function Stok() {
       out: products.filter((product) => stockStatus(product) === 'habis').length,
     };
   }, [productsQuery.data]);
+
+  const dataStatus = initialDataStatus('stok', [productsQuery, movementsQuery]);
+  if (dataStatus) return dataStatus;
 
   return (
     <div className="grid gap-4">

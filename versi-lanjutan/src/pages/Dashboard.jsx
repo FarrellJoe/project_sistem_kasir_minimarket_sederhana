@@ -5,7 +5,7 @@ import { AlertTriangle, Package, Receipt, ShoppingBag, TrendingUp } from 'lucide
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { getSettings, listProducts, listTransactions } from '../lib/api';
 import { dayKey, money, number, todayKey } from '../lib/format';
-import { Badge, Card, CardHeader, EmptyState } from '../components/ui';
+import { Badge, Card, CardHeader, EmptyState, initialDataStatus } from '../components/ui';
 
 const LOWER_LIMIT = 5;
 const LOWER_PRICE = 9000;
@@ -84,6 +84,9 @@ export default function Dashboard() {
   }, [products.data, transactions.data]);
 
   const loading = products.isLoading || transactions.isLoading;
+
+  const dataStatus = initialDataStatus('dashboard', [products, transactions, settings]);
+  if (dataStatus) return dataStatus;
 
   return (
     <div className="grid gap-4">

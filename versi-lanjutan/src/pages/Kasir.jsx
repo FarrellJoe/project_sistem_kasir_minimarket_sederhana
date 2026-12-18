@@ -45,6 +45,8 @@ export default function Kasir() {
   const [discountOpen, setDiscountOpen] = useState(false);
   /* null = diskon transaksi; productId = diskon item pada baris keranjang. */
   const [discountTargetId, setDiscountTargetId] = useState(null);
+  const [cancelOpen, setCancelOpen] = useState(false);
+  const dialogCashRef = useRef(null);
   const [paymentOpen, setPaymentOpen] = useState(false);
   const [receipt, setReceipt] = useState(null);
   const [receiptSize, setReceiptSize] = useState(null);
@@ -87,10 +89,13 @@ export default function Kasir() {
   const cashValue = Number(String(cash).replace(/\D/g, '')) || 0;
   const change = Math.max(0, cashValue - total);
 
+  const shortage = method === 'Tunai' ? Math.max(0, total - cashValue) : 0;
+  const toastTimer = useRef();
+  useEffect(() => () => window.clearTimeout(toastTimer.current), []);
   const notify = (message, tone = 'success') => {
     setToast({ message, tone });
-    window.clearTimeout(notify.timer);
-    notify.timer = window.setTimeout(() => setToast(null), 3200);
+    window.clearTimeout(toastTimer.current);
+    toastTimer.current = window.setTimeout(() => setToast(null), 3200);
   };
 
   const add = (product) => {
@@ -128,11 +133,17 @@ export default function Kasir() {
       queryClient.invalidateQueries({ queryKey: ['transactions'] });
       queryClient.invalidateQueries({ queryKey: ['stockMovements'] });
     },
-    onError: (error) => notify(error.message || 'Transaksi gagal disimpan.', 'error'),
+
   });
 
+  const openPayment = () => {
+    saleMutation.reset();
+    setSearchOpen(false);
+    setPaymentOpen(true);
+  };
+
   const finishPayment = () => {
-    if (items.length === 0) return;
+    if (!items.length || saleMutation.isPending) return;
     if (method === 'Tunai' && cashValue < total) {
       notify('Uang diterima kurang ' + money(total - cashValue) + '.', 'error');
       return;
@@ -250,6 +261,7 @@ export default function Kasir() {
        F1 cari · F4 diskon · F8 nominal bayar · F9 batal · F10 cetak · F2/Esc tutup · Enter bayar. */
     const handler = (event) => {
       const tag = document.activeElement?.tagName;
+      if (cancelOpen) return;
       if (receipt) {
         if (event.key === 'F10') {
           event.preventDefault();
@@ -263,8 +275,8 @@ export default function Kasir() {
       if (paymentOpen) {
         if (event.key === 'F8') {
           event.preventDefault();
-          cashRef.current?.focus();
-        } else if (event.key === 'Enter') {
+          dialogCashRef.current?.focus();
+        } else if (event.key === 'Enter' && tag !== 'BUTTON' && !event.repeat) {
           event.preventDefault();
           finishPayment();
         }
@@ -288,25 +300,22 @@ export default function Kasir() {
         cashRef.current?.focus();
       } else if (event.key === 'F9') {
         event.preventDefault();
-        if (items.length) {
-          clearCart();
-          notify('Transaksi dibatalkan.');
-        }
+        if (items.length) setCancelOpen(true);
       } else if (event.key === 'Enter' && !['INPUT', 'BUTTON', 'SELECT', 'TEXTAREA'].includes(tag)) {
         event.preventDefault();
-        if (items.length) setPaymentOpen(true);
+        if (items.length) openPayment();
       }
     };
     document.addEventListener('keydown', handler);
     return () => document.removeEventListener('keydown', handler);
-  }, [items.length, itemDiscounts, discount, clearCart, openDiscount, receipt, paymentOpen, discountOpen]);
+  });
 
   const now = new Date();
   const shift = now.getHours() < 12 ? 'Shift Pagi' : now.getHours() < 18 ? 'Shift Siang' : 'Shift Malam';
 
   return (
-    <div className="grid gap-4">
-      <Card className="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
+    <div className="grid min-w-0 gap-4">
+      <Card className="flex flex-wrap items-center justify-between gap-3 px-5 py-3">
         <div>
           <h2 className="font-heading text-lg font-semibold text-ink">Terminal Kasir 01</h2>
           <p className="mt-1 text-sm text-ink-muted">
@@ -326,20 +335,23 @@ export default function Kasir() {
         </div>
       </Card>
 
-      <div className="grid gap-4 xl:grid-cols-[1.6fr_1fr]">
-      <div className="grid gap-4">
+      <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1.6fr)_minmax(350px,1fr)]">
+      <div className="grid min-w-0 gap-4">
         <Card className="relative p-4">
           <form onSubmit={submitSearch} className="flex flex-col gap-2 sm:flex-row">
             <div className="relative flex-1">
               <Search size={18} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-ink-muted" aria-hidden="true" />
               <Input
                 ref={searchRef}
+                onKeyDown={(event) => {
+                  if (event.key === 'Escape') setSearchOpen(false);
+                }}
                 value={query}
                 onChange={(event) => {
                   setQuery(event.target.value);
                   setSearchOpen(Boolean(event.target.value.trim()));
                 }}
-                placeholder="Scan barcode atau ketik nama produk… (F1)"
+                placeholder="Scan barcode atau ketik nama produk…"
                 className="pl-10 pr-14"
                 aria-label="Cari produk"
               />
@@ -350,6 +362,12 @@ export default function Kasir() {
             </Button>
           </form>
 
+           {searchOpen && !results.length && (
+            <p role="status" className="mt-2 text-sm text-ink-muted">
+              {productsQuery.isPending ? 'Memuat produk…' : productsQuery.isError
+                ? 'Produk gagal dimuat. Muat ulang halaman.' : 'Produk tidak ditemukan. Periksa nama atau barcode.'}
+            </p>
+          )}
           {searchOpen && results.length ? (
             <ul className="absolute left-4 right-4 top-[calc(100%-4px)] z-20 max-h-72 overflow-auto rounded-lg border border-slate-200 bg-white p-1 shadow-card">
               {results.map((product) => {
@@ -388,7 +406,7 @@ export default function Kasir() {
             action={
               <div className="flex gap-2">
                 <Button variant="secondary" size="sm" onClick={() => openDiscount()}>Diskon (F4)</Button>
-                <Button variant="outlineDanger" size="sm" onClick={() => { clearCart(); notify('Transaksi dibatalkan.'); }} disabled={!items.length}>
+                <Button variant="outlineDanger" size="sm" onClick={() => setCancelOpen(true)} disabled={!items.length}>
                   Batal (F9)
                 </Button>
               </div>
@@ -414,7 +432,7 @@ export default function Kasir() {
                     <tr key={item.productId} className="border-b border-slate-50 last:border-0">
                       <td className="px-5 py-3">
                         <strong className="block text-ink">{item.emoji} {item.name}</strong>
-                        <span className="text-sm text-ink-muted">{item.sku} · {money(item.price)} / {item.unit}</span>
+                        <span className="block text-sm text-ink-muted">{item.sku} · {money(item.price)} / {item.unit}</span>
                         {lineDiscount ? (
                           <span className="block text-sm font-medium text-green-700">Diskon item: − {money(lineDiscount)}</span>
                         ) : null}
@@ -467,7 +485,7 @@ export default function Kasir() {
                   onClick={() => add(product)}
                   className="rounded-lg border border-slate-200 px-3 py-2 text-left transition-colors hover:border-primary hover:bg-primary-tint"
                 >
-                  <strong className="block truncate text-sm text-ink">{product.emoji} {product.name}</strong>
+                  <strong className="block text-sm text-ink">{product.emoji} {product.name}</strong>
                   <span className="text-sm font-semibold text-primary tnum">{money(product.salePrice)}</span>
                 </button>
               ))
@@ -476,9 +494,9 @@ export default function Kasir() {
         </Card>
       </div>
 
-      <Card className="flex flex-col">
-        <CardHeader title="Ringkasan pembayaran" description={`ID ${session?.staffCode || ''}`} />
-        <div className="grid flex-1 gap-4 p-5">
+      <Card className="flex flex-col lg:sticky lg:top-20">
+        <CardHeader title="Ringkasan pembayaran" className="py-3" />
+        <div className="grid gap-3 p-4">
           <div>
             <p className="text-sm text-ink-muted">Metode pembayaran</p>
             <div className="mt-2 flex flex-wrap gap-2">
@@ -486,6 +504,7 @@ export default function Kasir() {
                 <button
                   key={option}
                   type="button"
+                  aria-pressed={method === option}
                   onClick={() => setMethod(option)}
                   className={cn(
                     'rounded-lg border px-3 py-2 text-sm',
@@ -498,7 +517,7 @@ export default function Kasir() {
             </div>
           </div>
 
-          <dl className="grid gap-2 text-sm">
+          <dl className="grid gap-1 text-sm">
             <div className="flex justify-between"><dt className="text-ink-muted">Subtotal</dt><dd className="tnum">{money(totals.grossSubtotal)}</dd></div>
             {totals.itemDiscount ? (
               <div className="flex justify-between"><dt className="text-ink-muted">Diskon item</dt><dd className="text-green-700 tnum">− {money(totals.itemDiscount)}</dd></div>
@@ -528,25 +547,44 @@ export default function Kasir() {
             </p>
           )}
 
-          <div className="flex flex-wrap gap-2">
-            {[total, 20000, 50000, 100000].filter((value, index, list) => value > 0 && list.indexOf(value) === index).map((value) => (
+          {method === 'Tunai' && items.length > 0 && <>
+          <div className="grid grid-cols-2 gap-2">
+            {[total, 20000, 50000, 100000].filter((value, index, list) => value >= total && value > 0 && list.indexOf(value) === index).map((value) => (
               <Button key={value} variant="secondary" size="sm" onClick={() => setCash(String(value))}>
                 {value === total ? 'Uang pas' : money(value)}
               </Button>
             ))}
           </div>
 
-          <div className="flex items-center justify-between rounded-lg bg-slate-50 px-3 py-2 text-sm">
-            <span className="text-ink-muted">Kembalian</span>
-            <strong className="text-lg text-green-600 tnum">{money(change)}</strong>
+          <div role="status" className={cn('flex items-center justify-between rounded-lg px-3 py-2 text-sm',
+            shortage ? 'bg-amber-50 text-amber-900' : 'bg-green-50 text-green-800')}>
+            <span>{shortage ? 'Kurang bayar' : 'Kembalian'}</span>
+            <strong className="text-lg tnum">{money(shortage || change)}</strong>
           </div>
+          </>}
 
-          <Button size="lg" className="mt-auto w-full" disabled={!items.length || saleMutation.isPending} onClick={() => setPaymentOpen(true)}>
+          <Button size="lg" className="mt-auto w-full" disabled={!items.length || saleMutation.isPending} onClick={() => openPayment()}>
             <ShoppingCart size={18} /> {saleMutation.isPending ? 'Menyimpan…' : 'Proses pembayaran'}
           </Button>
         </div>
       </Card>
       </div>
+
+      <Dialog
+        open={cancelOpen}
+        onClose={() => setCancelOpen(false)}
+        title="Batalkan transaksi?"
+        description={`${totals.itemCount} item senilai ${money(total)} dan semua diskon akan dihapus dari keranjang.`}
+        footer={<>
+          <Button variant="secondary" onClick={() => setCancelOpen(false)}>Lanjut belanja</Button>
+          <Button variant="danger" onClick={() => {
+            clearCart();
+            setCash('');
+            setCancelOpen(false);
+            notify('Transaksi dibatalkan.');
+          }}>Batalkan transaksi</Button>
+        </>}
+      />
 
       <Dialog
         open={discountOpen}
@@ -625,23 +663,38 @@ export default function Kasir() {
 
       <Dialog
         open={paymentOpen}
-        onClose={() => setPaymentOpen(false)}
+        onClose={() => !saleMutation.isPending && setPaymentOpen(false)}
         title="Konfirmasi pembayaran"
         description={`${totals.itemCount} item · ${method}`}
         footer={
           <>
-            <Button variant="secondary" onClick={() => setPaymentOpen(false)}>Batal</Button>
-            <Button onClick={finishPayment} disabled={saleMutation.isPending}>
+            <Button variant="secondary" disabled={saleMutation.isPending} onClick={() => setPaymentOpen(false)}>Kembali</Button>
+            <Button onClick={finishPayment} disabled={saleMutation.isPending || shortage > 0}>
               {saleMutation.isPending ? 'Menyimpan…' : 'Bayar & simpan'}
             </Button>
           </>
         }
       >
-        <dl className="grid gap-2 text-sm">
+        <dl className="grid gap-1 text-sm">
           <div className="flex justify-between"><dt className="text-ink-muted">Total tagihan</dt><dd className="text-[32px] leading-none font-bold tnum">{money(total)}</dd></div>
-          <div className="flex justify-between"><dt className="text-ink-muted">Uang diterima</dt><dd className="tnum">{money(method === 'Tunai' ? cashValue : total)}</dd></div>
-          <div className="flex justify-between"><dt className="text-ink-muted">Kembalian</dt><dd className="text-[32px] leading-none font-bold text-green-700 tnum">{money(method === 'Tunai' ? change : 0)}</dd></div>
         </dl>
+        {method === 'Tunai' ? (
+          <div className="mt-4 grid gap-4">
+            <Field label="Uang diterima (F8)">
+              <Input ref={dialogCashRef} autoFocus inputMode="numeric" placeholder="0"
+                disabled={saleMutation.isPending} value={cash}
+                onChange={(event) => setCash(event.target.value.replace(/\D/g, ''))} />
+            </Field>
+            <div role="status" className={cn('flex flex-wrap items-center justify-between gap-2 rounded-lg p-3',
+              shortage ? 'bg-amber-50 text-amber-900' : 'bg-green-50 text-green-800')}>
+              <span>{shortage ? 'Kurang bayar' : 'Kembalian'}</span>
+              <strong className="text-2xl tnum">{money(shortage || change)}</strong>
+            </div>
+          </div>
+        ) : <p className="mt-4 text-sm">Pastikan pembayaran {method} sudah diterima sebelum menyimpan transaksi.</p>}
+        {saleMutation.isError && <p role="alert" className="mt-3 text-sm text-danger-dark">
+          {saleMutation.error.message || 'Transaksi gagal disimpan.'}
+        </p>}
       </Dialog>
 
       <Dialog

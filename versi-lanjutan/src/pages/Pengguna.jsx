@@ -7,7 +7,7 @@ import { KeyRound, Pencil, UserPlus } from 'lucide-react';
 import { listUsers, resetUserPassword, saveUser, toggleUser } from '../lib/api';
 import { dateTime, initials } from '../lib/format';
 import { useSessionStore } from '../stores';
-import { Badge, Button, Card, CardHeader, Dialog, Field, Input, Pagination, Select, Toast } from '../components/ui';
+import { Badge, Button, Card, CardHeader, Dialog, Field, Input, Pagination, Select, Toast, initialDataStatus } from '../components/ui';
 
 const userSchema = z.object({
   nama: z.string().trim().min(1, 'Nama lengkap wajib diisi.'),
@@ -123,6 +123,9 @@ export default function Pengguna() {
     }
     saveMutation.mutate({ ...values, id: editing?.id });
   };
+
+  const dataStatus = initialDataStatus('pengguna', [usersQuery]);
+  if (dataStatus) return dataStatus;
 
   return (
     <div className="grid gap-4">

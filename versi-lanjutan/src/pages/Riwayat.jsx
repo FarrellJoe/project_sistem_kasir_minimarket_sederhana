@@ -7,7 +7,7 @@ import { Ban, Printer, Search } from 'lucide-react';
 import { listTransactions, listUsers, voidTransaction } from '../lib/api';
 import { dateTime, dayKey, money } from '../lib/format';
 import { useSessionStore } from '../stores';
-import { Badge, Button, Card, CardHeader, Dialog, EmptyState, Field, Input, Pagination, Select, Textarea, Toast } from '../components/ui';
+import { Badge, Button, Card, CardHeader, Dialog, EmptyState, Field, Input, Pagination, Select, Textarea, Toast, initialDataStatus } from '../components/ui';
 
 const voidSchema = z.object({
   reason: z.string().trim().min(1, 'Alasan pembatalan wajib diisi.').max(240, 'Alasan maksimal 240 karakter.'),
@@ -72,6 +72,9 @@ export default function Riwayat() {
     },
     onError: (error) => notify(error.message, 'error'),
   });
+
+  const dataStatus = initialDataStatus('riwayat transaksi', [transactionsQuery]);
+  if (dataStatus) return dataStatus;
 
   return (
     <div className="grid gap-4">

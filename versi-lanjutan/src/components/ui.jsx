@@ -1,4 +1,4 @@
-import { forwardRef } from 'react';
+import { forwardRef, useLayoutEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 import { cva } from 'class-variance-authority';
@@ -120,15 +120,47 @@ export function Field({ label, error, hint, children, className }) {
 }
 
 export function Dialog({ open, onClose, title, description, children, footer, className }) {
+  const panel = useRef(null);
+  useLayoutEffect(() => {
+    if (!open) return;
+    const node = panel.current;
+    const previous = document.activeElement;
+    const root = document.getElementById('root');
+    const wasInert = root?.inert;
+    if (root) root.inert = true;
+    if (!node.contains(previous)) node.focus();
+    return () => {
+      if (root) root.inert = wasInert;
+      if (!node.contains(previous)) previous?.focus();
+    };
+  }, [open]);
+
+  function handleKey(event) {
+    if (event.key === 'Escape') {
+      event.stopPropagation();
+      onClose();
+    }
+    if (event.key !== 'Tab') return;
+    const controls = [...panel.current.querySelectorAll('button, input, select, textarea, a[href], [tabindex]')]
+      .filter((el) => el.tabIndex >= 0 && !el.disabled && el.getClientRects().length);
+    const index = controls.indexOf(document.activeElement);
+    if (index < 0 || (event.shiftKey ? index === 0 : index === controls.length - 1)) {
+      event.preventDefault();
+      (event.shiftKey ? controls.at(-1) : controls[0])?.focus();
+    }
+  }
   if (!open) return null;
   return createPortal(
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div className="absolute inset-0 bg-slate-900/50" onClick={onClose} aria-hidden="true" />
       <div
         role="dialog"
+        ref={panel}
+        tabIndex={-1}
+        onKeyDown={handleKey}
         aria-modal="true"
         aria-label={title}
-        className={cn('relative z-10 w-full max-w-lg rounded-card bg-white shadow-dialog', className)}
+        className={cn('relative z-10 max-h-[90dvh] w-full max-w-lg overflow-y-auto rounded-card bg-white shadow-dialog', className)}
       >
         <header className="flex items-start justify-between gap-4 border-b border-slate-100 px-5 py-4">
           <div>
@@ -140,7 +172,7 @@ export function Dialog({ open, onClose, title, description, children, footer, cl
           </button>
         </header>
         <div className="px-5 py-4">{children}</div>
-        {footer ? <footer className="flex justify-end gap-2 border-t border-slate-100 px-5 py-3">{footer}</footer> : null}
+        {footer ? <footer className="flex flex-wrap justify-end gap-2 border-t border-slate-100 px-5 py-3">{footer}</footer> : null}
       </div>
     </div>,
     document.body,
@@ -199,5 +231,26 @@ export function Toast({ message, tone = 'success', onClose }) {
       </div>
     </div>,
     document.body,
+  );
+}
+
+// Pertahankan data yang sudah tampil saat penyegaran berjalan di latar belakang.
+export function initialDataStatus(label, queries) {
+  const missing = queries.filter((query) => query.data === undefined && query.isEnabled !== false);
+  if (!missing.length) return null;
+  const failed = missing.filter((query) => query.isError);
+  return (
+    <Card className="grid justify-items-center gap-3 p-8 text-center">
+      {failed.length ? (
+        <>
+          <p role="alert" className="text-sm text-danger-dark">Data {label} gagal dimuat.</p>
+          <Button variant="secondary" onClick={() => failed.forEach((query) => query.refetch())}>
+            Coba lagi
+          </Button>
+        </>
+      ) : (
+        <p role="status" className="text-sm text-ink-muted">Memuat data {label}…</p>
+      )}
+    </Card>
   );
 }
