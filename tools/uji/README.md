@@ -1,7 +1,9 @@
 # Perkakas Uji Regresi
 
-Skrip uji regresi yang dipakai untuk matriks bukti di `docs/AUDIT.md` §5 (18 November 2026).
+Skrip uji regresi yang dipakai untuk matriks bukti di `docs/arsip/AUDIT.md` §5 (18 November 2026).
 Driver-nya bebas dependensi: hanya Node.js dan Chrome yang sudah terpasang.
+
+Hasil pengujian SRS tersedia di [regresi.json](../../docs/regresi.json). Jalankan bagian A dan B berurutan pada profil browser uji yang sama. Bagian A membersihkan penyimpanan lokal pada origin pengujian.
 
 ## Berkas
 
@@ -9,7 +11,7 @@ Driver-nya bebas dependensi: hanya Node.js dan Chrome yang sudah terpasang.
 | --- | --- |
 | `cdp.mjs` | Driver Chrome DevTools Protocol. Membaca daftar langkah JSON, menjalankan `goto` / `eval` / `wait` / `shot` / `inject`, lalu mencetak nilai tiap `eval`. |
 | `gen-murni.py` | Menghasilkan `murni-steps.json`: 25 asersi untuk `versi-murni/` (TC-01…TC-12 + FR-09/10/11/14/16/18/19 + NFR-01). |
-| `gen-lanjutan.py` | Menghasilkan `lanjutan-a.json` dan `lanjutan-b.json`: 24 asersi untuk `versi-lanjutan/`. Dibagi dua bagian karena satu rangkaian penuh melewati batas waktu satu panggilan. |
+| `gen-lanjutan.py` | Menghasilkan `lanjutan-a.json` dan `lanjutan-b.json`: 25 hasil termasuk satu pemeriksaan login awal Admin untuk `versi-lanjutan/`. Dibagi dua bagian karena satu rangkaian penuh melewati batas waktu satu panggilan. |
 
 Berkas `*-steps.json`, `lanjutan-a.json`, dan `lanjutan-b.json` adalah keluaran generator (lihat `.gitignore`).
 

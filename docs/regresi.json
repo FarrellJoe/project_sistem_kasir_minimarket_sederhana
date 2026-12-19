@@ -1,0 +1,313 @@
+{
+  "tanggal": "2026-12-18",
+  "commit": "84de951",
+  "lingkungan": "Chrome headless, profil uji sementara, React lokal",
+  "hasil": [
+    {
+      "tc": "TC-01a",
+      "pass": true,
+      "detail": {
+        "badLanded": "#/login",
+        "attemptLogged": true,
+        "goodLanded": "#/dashboard",
+        "session": "ADM-0101",
+        "lastLogin": true
+      },
+      "bagian": "A"
+    },
+    {
+      "tc": "TC-01b",
+      "pass": true,
+      "detail": {
+        "blockedLanded": "#/login",
+        "goodLanded": "#/kasir",
+        "role": "kasir",
+        "errorText": " Akun tidak aktif"
+      },
+      "bagian": "A"
+    },
+    {
+      "tc": "TC-02",
+      "page": "#/laporan",
+      "pass": true,
+      "detail": {
+        "landed": "#/kasir"
+      },
+      "bagian": "A"
+    },
+    {
+      "tc": "TC-02",
+      "page": "#/pengguna",
+      "pass": true,
+      "detail": {
+        "landed": "#/kasir"
+      },
+      "bagian": "A"
+    },
+    {
+      "tc": "TC-02",
+      "page": "#/pengaturan",
+      "pass": true,
+      "detail": {
+        "landed": "#/kasir"
+      },
+      "bagian": "A"
+    },
+    {
+      "tc": "TC-04",
+      "pass": true,
+      "detail": {
+        "added": true,
+        "subtotal1": "3.000",
+        "subtotal4": "12.000",
+        "qty": "4"
+      },
+      "bagian": "A"
+    },
+    {
+      "tc": "TC-07",
+      "pass": true,
+      "detail": {
+        "added": true,
+        "qty": "8",
+        "subtotal": "32.000",
+        "stockAqua": 8
+      },
+      "bagian": "A"
+    },
+    {
+      "tc": "TC-06",
+      "pass": true,
+      "detail": {
+        "dialogOpened": true,
+        "toast": "Kurang bayar\nRp 12.000",
+        "transactions": 0,
+        "dialogStayedOpen": true
+      },
+      "bagian": "A"
+    },
+    {
+      "tc": "TC-05",
+      "pass": true,
+      "tc08": {
+        "pass": true,
+        "before": {
+          "aqua": 8,
+          "bread": 15,
+          "chitato": 24
+        },
+        "after": {
+          "aqua": 7,
+          "bread": 14,
+          "chitato": 23
+        }
+      },
+      "detail": {
+        "subtotal": "15.500",
+        "total": "15.500",
+        "dialogTotal": "15.500",
+        "change": "4.500",
+        "receiptOpen": true,
+        "txId": "TRX-20261218-0001",
+        "items": [
+          "breadx1",
+          "chitatox1",
+          "aquax1"
+        ],
+        "totalValue": 15500,
+        "status": "selesai",
+        "receiptText": "Transaksi berhasil TRX-20261218-0001 Ukuran kertas 58 mm 80 mm Brahamart TRX-20261218-0001 18 Des 2026, 10.03 Kasir: Siti Aminah 1× Roti Sari Roti Rp 6.000 1× C"
+      },
+      "bagian": "A"
+    },
+    {
+      "tc": "TC-09",
+      "pass": true,
+      "detail": {
+        "search": "TRX-20261218-0001",
+        "rows": 1,
+        "found": true,
+        "dialogOpen": true,
+        "rowText": "TRX-20261218-0001 18 Des 2026, 10.03 Siti Aminah Tunai Rp 15.500 Selesai Detail",
+        "detailSnippet": "TRX-20261218-0001 18 Des 2026, 10.03 · Siti Aminah 1× Roti Sari Roti Rp 6.000 1× Chitato Sapi Pangga"
+      },
+      "bagian": "A"
+    },
+    {
+      "tc": "TC-12",
+      "pass": true,
+      "detail": {
+        "tripped": true,
+        "restored": true,
+        "beforeStock": 120,
+        "afterStock": 120,
+        "beforeTx": 1,
+        "afterTx": 1,
+        "error": "Transaksi tidak tersimpan. Periksa ruang penyimpanan browser."
+      },
+      "bagian": "A"
+    },
+    {
+      "tc": "FR-14a",
+      "pass": true,
+      "detail": {
+        "opened": true,
+        "dialogOpen": true,
+        "passwordFields": 1,
+        "totalAfterDiscount": "400",
+        "subtotal": "500"
+      },
+      "bagian": "A"
+    },
+    {
+      "tc": "FR-14b",
+      "pass": true,
+      "detail": {
+        "dialogClosed": true,
+        "total": "400",
+        "toast": "Kurang bayar Rp 400"
+      },
+      "bagian": "A"
+    },
+    {
+      "pass": true,
+      "detail": {
+        "landed": "#/dashboard"
+      },
+      "tc": "Persiapan login Admin",
+      "bagian": "B"
+    },
+    {
+      "tc": "TC-03",
+      "pass": true,
+      "detail": {
+        "opened": true,
+        "hasCodeField": true,
+        "toast": "Kode barang sudah digunakan.",
+        "before": 9,
+        "after": 9
+      },
+      "bagian": "B"
+    },
+    {
+      "tc": "TC-10",
+      "pass": true,
+      "detail": {
+        "hasTotal": true,
+        "snippet": "Brahamart RUANG KERJA ADMIN Dashboard Kasir Produk Stok Riwayat Laporan Pengguna Pengaturan Profil Saya Laporan Penjualan Analisis performa penjualan per periode. RP Rina Pratama ADM-0101 Laporan Reka"
+      },
+      "bagian": "B"
+    },
+    {
+      "tc": "FR-18",
+      "pass": true,
+      "detail": {
+        "captured": {
+          "type": "text/csv;charset=utf-8",
+          "size": 364
+        },
+        "button": true
+      },
+      "bagian": "B"
+    },
+    {
+      "tc": "TC-11",
+      "pass": true,
+      "detail": {
+        "canStart": true,
+        "status": "dibatalkan",
+        "reason": "Uji regresi pembatalan",
+        "before": {
+          "aqua": 7,
+          "bread": 14,
+          "chitato": 23
+        },
+        "after": {
+          "aqua": 8,
+          "bread": 15,
+          "chitato": 24
+        },
+        "toast": "Transaksi dibatalkan dan stok dikembalikan.",
+        "uiShowsVoid": true
+      },
+      "bagian": "B"
+    },
+    {
+      "tc": "TC-10b",
+      "pass": true,
+      "detail": {
+        "stillShows15500": false,
+        "snippet": "Brahamart RUANG KERJA ADMIN Dashboard Kasir Produk Stok Riwayat Laporan Pengguna Pengaturan Profil Saya Laporan Penjualan Analisis performa penjualan per period"
+      },
+      "bagian": "B"
+    },
+    {
+      "tc": "FR-09",
+      "pass": true,
+      "detail": {
+        "rows": 2,
+        "selfDisabled": true,
+        "selfTitle": "Tidak dapat menonaktifkan akun sendiri",
+        "otherDisabled": false,
+        "adminStillActive": true
+      },
+      "bagian": "B"
+    },
+    {
+      "tc": "FR-10",
+      "pass": true,
+      "detail": {
+        "product": "sugar",
+        "blockedWithoutReason": true,
+        "stockBefore": 0,
+        "stockAfterBlocked": 0,
+        "stockAfter": 5,
+        "text": "Sesuaikan stok · Gula Pasir Gulaku 1kg Stok saat ini 0 pack Jenis penyesuaian Tambah stok Kurangi stok Koreksi / stock opname Jumlah perubah"
+      },
+      "bagian": "B"
+    },
+    {
+      "tc": "FR-11",
+      "pass": true,
+      "detail": {
+        "field": "Brahamart",
+        "persisted": true,
+        "toast": ""
+      },
+      "bagian": "B"
+    },
+    {
+      "tc": "FR-16",
+      "pass": true,
+      "detail": {
+        "printAreas": 1,
+        "hasReprintButton": true,
+        "hasPrintCss": true,
+        "snippet": "1× Roti Sari Roti Rp 6.000 1× Chitato Sapi Panggang 68gr Rp 5.500 1× Aqua Air Mineral 600ml Rp 4.000 Subtotal Rp 15.500 "
+      },
+      "bagian": "B"
+    },
+    {
+      "tc": "FR-19",
+      "pass": true,
+      "detail": {
+        "url": "#/profil",
+        "hasName": true,
+        "passwordFields": 3,
+        "hasPwdForm": true
+      },
+      "bagian": "B"
+    },
+    {
+      "tc": "NFR-01",
+      "pass": true,
+      "detail": {
+        "elementsUnder135": 0,
+        "sample": [],
+        "chart": true,
+        "errors": []
+      },
+      "bagian": "B"
+    }
+  ]
+}

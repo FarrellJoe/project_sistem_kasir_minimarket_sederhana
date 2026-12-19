@@ -121,11 +121,11 @@ const d = dlg('Konfirmasi pembayaran');
 const opened = !!d;
 const simpan = d ? [...d.querySelectorAll('button')].find(b=>/Bayar/.test(b.textContent)) : null;
 if (simpan) { simpan.click(); await S(1600); }
-const msg = toast();
+const msg = d?.querySelector('[role=status]')?.innerText || '';
 const stillOpen = !!dlg('Konfirmasi pembayaran');
 const count = ls('kasir_transactions').length;
-if (stillOpen) { const c = [...dlg('Konfirmasi pembayaran').querySelectorAll('button')].find(b=>b.textContent.trim()==='Batal'); if (c) c.click(); await S(400); }
-return JSON.stringify({tc:'TC-06', pass: opened && /kurang/i.test(msg) && count===before,
+if (stillOpen) { btn('Kembali',d).click(); await S(400); }
+return JSON.stringify({tc:'TC-06', pass: opened && stillOpen && simpan?.disabled && /kurang/i.test(msg) && count===before && !dlg('Konfirmasi pembayaran'),
  detail:{dialogOpened:opened, toast:msg, transactions:count, dialogStayedOpen:stillOpen}});
 """))
 
@@ -173,7 +173,7 @@ return JSON.stringify({tc:'TC-09', pass: found && rows.length===1 && !!d && /Sel
 
 goto("#/kasir", 3000)
 ev("TC-12 rollback gagal simpan", wrap("""
-const backup = localStorage.getItem('kasir_transactions');
+const beforeData = ['kasir_products','kasir_stock_movements','kasir_transactions'].map(k=>[k,localStorage.getItem(k)]);
 const beforeTx = ls('kasir_transactions').length;
 const beforeStock = stockOf('indomie');
 const orig = Storage.prototype.setItem;
@@ -187,16 +187,22 @@ const simpan = d ? [...d.querySelectorAll('button')].find(b=>/Bayar/.test(b.text
 if (simpan) simpan.click();
 await S(2400);
 Storage.prototype.setItem = orig;
-if (backup !== null) localStorage.setItem('kasir_transactions', backup);
+const restored = beforeData.every(([k,v])=>localStorage.getItem(k)===v);
+const error = d?.querySelector('[role=alert]')?.innerText || '';
 const afterStock = stockOf('indomie');
 const afterTx = ls('kasir_transactions').length;
-return JSON.stringify({tc:'TC-12', pass: tripped && afterStock===beforeStock && afterTx===beforeTx,
- detail:{tripped, beforeStock, afterStock, beforeTx, afterTx, toast:toast()}});
+return JSON.stringify({tc:'TC-12', pass: tripped && restored && !!error && afterStock===beforeStock && afterTx===beforeTx,
+ detail:{tripped, restored, beforeStock, afterStock, beforeTx, afterTx, error}});
 """))
 
 ev("FR-14a diskon 20% perlu Admin", wrap("""
+const payment = dlg('Konfirmasi pembayaran');
+if (payment) { btn('Kembali', payment).click(); await S(400); }
 const cancel = btn('Batal (F9)');
-if (cancel) { cancel.click(); await S(600); }
+if (cancel && !cancel.disabled) {
+  cancel.click(); await S(600);
+  btn('Batalkan transaksi', dlg('Batalkan transaksi?')).click(); await S(500);
+}
 await addByCode('87123456');
 const discBtn = btn('Tambah diskon item');
 const opened = !!discBtn;
